@@ -1,7 +1,6 @@
 #include <stdlib.h>
 
-#include "YEAR-DATA.h"
-#include "constants.h"
+#include "YEAR_DATA.h"
 
 YearStats* InitializeYearStats(){
 
