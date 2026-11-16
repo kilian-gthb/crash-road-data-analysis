@@ -14,3 +14,8 @@ YearStats* InitializeYearStats(){
 
     return stats;
 }
+
+int max(int collisionID, int currentID){
+    if(currentID > collisionID) return currentID;
+    return collisionID;
+}
