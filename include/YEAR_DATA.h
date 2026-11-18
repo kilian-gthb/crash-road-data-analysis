@@ -22,5 +22,6 @@ typedef enum{
 int selectYear();
 Mode getMode(char* mode);
 void YEARDATAmenu();
+YearStats* FillYearStats(char* file);
 
 #endif

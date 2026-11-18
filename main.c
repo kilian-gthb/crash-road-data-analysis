@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 
 #include "YEAR_DATA.h"
 
@@ -15,6 +16,9 @@ int main(int argc, char** argv){
     {
     case YEAR_DATA:
         YEARDATAmenu();
+        YearStats* stats = FillYearStats(argv[2]);
+
+        free(stats);
         break;
     
     case AGE_DATA:
