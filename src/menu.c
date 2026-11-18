@@ -4,7 +4,7 @@
 
 void YEARDATAmenu(){
     int choice = selectYear();
-    printf("Année choisie : %d", choice);
+    printf(" Année choisie : %d\n", choice);
 }
 
 void AGEDATAmenu(){

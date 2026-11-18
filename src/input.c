@@ -4,15 +4,13 @@
 #include "YEAR_DATA.h"
 
 Mode getMode(char* mode){
-    if(mode == NULL) return -1;
+    if(mode == NULL) return INVALIDE_MODE;
 
     if(strcmp(mode, "YEAR_DATA") == 0) return YEAR_DATA;
-    
     if(strcmp(mode, "AGE_DATA") == 0) return AGE_DATA;
-
     if(strcmp(mode, "CRASH_DATA") == 0) return CRASH_DATA;
     
-    return -2;
+    return INVALIDE_MODE;
 }
 
 /* --YEAR_DATA-- */

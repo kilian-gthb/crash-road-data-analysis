@@ -13,11 +13,14 @@ typedef struct{
 } YearStats;
 
 typedef enum{
+    INVALIDE_MODE = -1,
     YEAR_DATA,
     AGE_DATA,
     CRASH_DATA
 } Mode;
 
 int selectYear();
+Mode getMode(char* mode);
+void YEARDATAmenu();
 
 #endif
