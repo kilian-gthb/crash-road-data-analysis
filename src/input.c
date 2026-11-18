@@ -1,13 +1,18 @@
 #include <stdio.h>
+#include <string.h>
 
 #include "YEAR_DATA.h"
 
 Mode getMode(char* mode){
     if(mode == NULL) return -1;
 
-    if(mode != YEAR_DATA && mode != AGE_DATA && mode != CRASH_DATA) return -2;
+    if(strcmp(mode, "YEAR_DATA") == 0) return YEAR_DATA;
     
-    return mode;
+    if(strcmp(mode, "AGE_DATA") == 0) return AGE_DATA;
+
+    if(strcmp(mode, "CRASH_DATA") == 0) return CRASH_DATA;
+    
+    return -2;
 }
 
 /* --YEAR_DATA-- */

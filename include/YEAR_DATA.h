@@ -18,4 +18,6 @@ typedef enum{
     CRASH_DATA
 } Mode;
 
+int selectYear();
+
 #endif
