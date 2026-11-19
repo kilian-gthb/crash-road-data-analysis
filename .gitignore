@@ -2,4 +2,4 @@
 src/*.o
 
 CrashTech
-*.txt
+*.csv
