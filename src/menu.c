@@ -2,9 +2,10 @@
 
 #include "YEAR_DATA.h"
 
-void YEARDATAmenu(){
+int YEARDATAmenu(){
     int choice = selectYear();
     printf(" Année choisie : %d\n", choice);
+    return  choice;
 }
 
 void AGEDATAmenu(){

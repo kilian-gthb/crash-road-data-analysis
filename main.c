@@ -3,6 +3,7 @@
 
 #include "YEAR_DATA.h"
 
+
 int main(int argc, char** argv){
 
     if(argc != 3) {
@@ -11,12 +12,13 @@ int main(int argc, char** argv){
     }
 
     Mode mode = getMode(argv[1]);
-    
+    int annee = 0;
     switch (mode)
     {
     case YEAR_DATA:
-        YEARDATAmenu();
+        annee = YEARDATAmenu();
         YearStats* stats = FillYearStats(argv[2]);
+        displayStat(stats, annee - 2005);
 
         free(stats);
         break;
