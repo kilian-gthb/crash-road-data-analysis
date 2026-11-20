@@ -15,28 +15,42 @@ int main(int argc, char** argv){
 
     Mode mode = getMode(argv[1]);
 
-    switch (mode)
-    {
-    case YEAR_DATA:
-        YearStats* stats = FillYearStats(argv[2]);
-        if(stats == NULL){
-            printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
-            return 1;
+    switch(mode){
+
+        case YEAR_DATA: {
+            YearStats* stats = FillYearStats(argv[2]);
+            if(stats == NULL){
+                printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+                return 1;
+            }
+
+            YEARDATAmenu(stats);
+            free(stats);
+            break;
+        }
+        
+        case AGE_DATA: {
+            AgeNode* head = fillAgeData(argv[2]);
+            if(head == NULL){
+                printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+                return 1;
+            }
+
+            AGEDATAmenu(head);
+            freeAgeList(head);
+            break;
+        
         }
 
-        YEARDATAmenu(stats);
-        free(stats);
-        break;
-    
-    case AGE_DATA:
-        break;
+        case CRASH_DATA: {
+            break;
 
-    case CRASH_DATA:
-        break;
+        }
 
-    default:
-        printf(" Mode invalide\n");
-        return 1;
+        default: {
+            printf(" Mode invalide\n");
+            return 1;
+        }
     }
 
     return 0;

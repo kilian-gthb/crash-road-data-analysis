@@ -30,4 +30,15 @@ typedef enum{
 } UserType; 
 
 
+int CalculateAge(int accidentYear, int birthYear);
+AgeNode* InitAgeNode(int age);
+void insertAgeNode(AgeNode* head, AgeNode* newNode);
+AgeNode* fillAgeData(char* filename);
+int getFilteredCount(AgeNode* node, Filter filter);
+void freeAgeList(AgeNode* head);
+void AGEDATAmenu(AgeNode* head);
+int selectStep();
+int selectFilter();
+void displayAgePyramid(AgeNode* head, Filter filter);
+
 #endif

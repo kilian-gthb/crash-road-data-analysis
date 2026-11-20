@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "AGE_DATA.h"
 
@@ -54,6 +55,15 @@ void insertAgeNode(AgeNode* head, AgeNode* newNode){
     current->next = newNode;
 }
 
+void freeAgeList(AgeNode* head) {
+    AgeNode* current = head;
+    while (current != NULL) {
+        AgeNode* next = current->next;
+        free(current);
+        current = next;
+    }
+}
+
 AgeNode* fillAgeData(char* filename){
     if(filename == NULL) return NULL;
 
@@ -102,11 +112,11 @@ AgeNode* fillAgeData(char* filename){
         if(userType < 1 || userType > 3) continue;
 
         int age = CalculateAge(accidentYear, birthYear);
-        if(age < 0) continue;
+        if(age < 0 || age > 200) continue;
 
         // Create temp node for this user
         AgeNode* newNode = InitAgeNode(age);
-        if(newNode == NULL) {
+        if(newNode == NULL){
             freeAgeList(head);
             fclose(f);
             return NULL;
@@ -117,7 +127,7 @@ AgeNode* fillAgeData(char* filename){
         if(gender == 1) target = &newNode->men;
         else target = &newNode->women;
 
-        switch (userType) {
+        switch(userType){
             case DRIVER: target->nbDrivers = 1; break;
             case PASSENGER: target->nbPassengers = 1; break;
             case PEDESTRIAN: target->nbPedestrians = 1; break;
@@ -144,4 +154,16 @@ int getFilteredCount(AgeNode* node, Filter filter){
         if(filter.showDrivers)     total += node->women.nbDrivers;
     }
     return total;
+}
+
+void displayAgePyramid(AgeNode* head, Filter filter){
+    if(head == NULL) return;
+
+    int bigTotal = getFilteredCount(head, filter);
+    if(bigTotal == 0){
+        printf("\n Aucune donnée ne correspond aux filtres sélectionnés.\n");
+        return;
+    }
+
+    //TO FINISH
 }

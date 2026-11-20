@@ -89,4 +89,40 @@ int selectStep(){
     return step;
 }
 
+int selectFilter(){
+
+    int filter = -1;
+    int itemsRead;
+    char nextChar;
+    int error = 0;
+
+    do {
+        if(error == 1){
+            printf(" Saisie invalide.\n");
+        }
+
+        error = 0;
+
+        printf("\n Choisissez un filtre entre 1 et 5 ou 6 pour changer de pas (0 pour quitter) : ");
+        nextChar = '\0'; // To avoid infinity loop
+        
+        itemsRead = scanf("%d%c", &filter, &nextChar);
+
+        if(itemsRead == 2 && nextChar == '\n' && (filter >= 0 && filter <= 6)){
+            break;
+        }
+
+        if(itemsRead != 2 || nextChar != '\n'){
+            int c;
+            while((c = getchar()) != '\n' && c != EOF);
+            if(c == EOF) return -1;
+        }
+
+        error = 1;
+
+    } while(1);
+
+    return filter;
+}
+
 /* --CRASH_DATA-- */
