@@ -24,23 +24,24 @@ int selectYear(){
 
     do {
         if(error == 1){
-            printf(" Saisie invalide. Veuillez entrer une année valide (2005-2024).\n");
+            printf(" Saisie invalide. Veuillez entrer une année valide (2005-2024) ou 0 pour quitter.\n");
         }
 
         error = 0;
 
-        printf("\n Choisissez une année entre 2005 et 2024 : ");
-
+        printf("\n Choisissez une année entre %d et %d (0 pour quitter) : ", FIRST_YEAR, LAST_YEAR);
         nextChar = '\0'; // To avoid infinity loop
         
         itemsRead = scanf("%d%c", &choice, &nextChar);
 
-        if (itemsRead == 2 && nextChar == '\n' && choice >= 2005 && choice <= 2024){
+        if (itemsRead == 2 && nextChar == '\n' && (choice == 0 || (choice >= FIRST_YEAR && choice <= LAST_YEAR))){
             break;
         }
 
         if (itemsRead != 2 || nextChar != '\n'){
-            while(getchar() != '\n');
+            int c;
+            while((c = getchar()) != '\n' && c != EOF);
+            if(c == EOF) return 0;
         }
 
         error = 1;

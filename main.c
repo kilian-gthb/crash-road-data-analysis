@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include "YEAR_DATA.h"
+#include "mode.h"
 
 
 int main(int argc, char** argv){
@@ -12,14 +13,17 @@ int main(int argc, char** argv){
     }
 
     Mode mode = getMode(argv[1]);
-    int annee = 0;
+
     switch (mode)
     {
     case YEAR_DATA:
-        annee = YEARDATAmenu();
         YearStats* stats = FillYearStats(argv[2]);
-        displayStat(stats, annee - 2005);
+        if(stats == NULL){
+            printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+            return 1;
+        }
 
+        YEARDATAmenu(stats);
         free(stats);
         break;
     

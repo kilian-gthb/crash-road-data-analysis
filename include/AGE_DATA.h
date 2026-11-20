@@ -1,5 +1,5 @@
-#ifndef AGEDATA.H
-#define AGEDATA.H
+#ifndef AGEDATA_H
+#define AGEDATA_H
 
 typedef struct{
     int nbPedestrians;
@@ -7,18 +7,11 @@ typedef struct{
     int nbDriver;
 }Person;
 
-typedef struct AgeNode{
+typedef struct agenode{
     int age;
-    struct AgeNode* next;
     Person men;
     Person women;
+    struct agenode* next;
 }AgeNode;
-
-typedef enum{
-    INVALIDE_MODE = -1,
-    YEAR_DATA,
-    AGE_DATA,
-    CRASH_DATA
-} Mode;
 
 #endif

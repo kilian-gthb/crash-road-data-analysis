@@ -4,31 +4,23 @@
 #include "AGE_DATA.h"
 
 
-Int CalculateAge(int accidentYear, int birthYear){
+int CalculateAge(int accidentYear, int birthYear){
     return (accidentYear - birthYear);
 }
 
-AgeNode* CreateNode(int age){
-    AgeNode * node = malloc(sizeof(AgeNode));
+AgeNode* InitAgeNode(int age){
+
+    AgeNode* node = calloc(1,sizeof(AgeNode));
     if(node == NULL) return NULL;
-    node.age = age;
-    node->man.nbPedestrians =  0;
-    node->man.nbPassagengers = 0;
-    node->man.nbDriver = 0;
 
-    node->women.nbPedestrians =  0;
-    node->women.nbPassagengers = 0;
-    node->women.nbDriver = 0;
-
-    node->next = NULL;
-
+    node->age = age;
     return node;
 }
 
-AgeNode* insertAgeNode(AgeNode* head, AgeNode * ready){
+AgeNode* insertAgeNode(AgeNode* head, AgeNode* ready){
     if(head == NULL) return NULL;
 
-    AgeNode* courant = head;
+    AgeNode* before = head;
     AgeNode* courant = before;
     if(head->age < ready->age){ // insert to start
         ready->next = head;
@@ -38,9 +30,9 @@ AgeNode* insertAgeNode(AgeNode* head, AgeNode * ready){
     do{
         before = courant;
         if(courant->age == ready->age){
-            if(ready->man.nbPedestrians) courant->man.nbPedestrians +=1;
-            if(ready->man.nbPassagengers) courant->man.nbPassagengers +=1;
-            if(ready->man.nbDriver) courant->man.nbDriver +=1;
+            if(ready->men.nbPedestrians) courant->men.nbPedestrians +=1;
+            if(ready->men.nbPassagengers) courant->men.nbPassagengers +=1;
+            if(ready->men.nbDriver) courant->men.nbDriver +=1;
 
             if(ready->women.nbPedestrians) courant->women.nbPedestrians +=1;
             if(ready->women.nbPassagengers) courant->women.nbPassagengers +=1;
