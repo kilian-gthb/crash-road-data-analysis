@@ -17,38 +17,38 @@ AgeNode* InitAgeNode(int age){
     return node;
 }
 
-AgeNode* insertAgeNode(AgeNode* head, AgeNode* ready){
+AgeNode* insertAgeNode(AgeNode* head, AgeNode* newNode){
     if(head == NULL) return NULL;
 
-    AgeNode* before = head;
-    AgeNode* courant = before;
-    if(head->age < ready->age){ // insert to start
-        ready->next = head;
-        head = ready;
-        return ready;
+    AgeNode* prev = head;
+    AgeNode* current = prev;
+    if(head->age < newNode->age){ // insert to start
+        newNode->next = head;
+        head = newNode;
+        return newNode;
     }
     do{
-        before = courant;
-        if(courant->age == ready->age){
-            if(ready->men.nbPedestrians) courant->men.nbPedestrians +=1;
-            if(ready->men.nbPassagengers) courant->men.nbPassagengers +=1;
-            if(ready->men.nbDriver) courant->men.nbDriver +=1;
+        prev = current;
+        if(current->age == newNode->age){
+            if(newNode->men.nbPedestrians) current->men.nbPedestrians +=1;
+            if(newNode->men.nbPassengers) current->men.nbPassengers +=1;
+            if(newNode->men.nbDrivers) current->men.nbDrivers +=1;
 
-            if(ready->women.nbPedestrians) courant->women.nbPedestrians +=1;
-            if(ready->women.nbPassagengers) courant->women.nbPassagengers +=1;
-            if(ready->women.nbDriver) courant->women.nbDriver +=1;
+            if(newNode->women.nbPedestrians) current->women.nbPedestrians +=1;
+            if(newNode->women.nbPassengers) current->women.nbPassengers +=1;
+            if(newNode->women.nbDrivers) current->women.nbDrivers +=1;
             
-            free(ready);
+            free(newNode);
             return head;
         }
-        courant = courant->next;
-    }while(courant->next != NULL && courant->age > ready->age);
+        current = current->next;
+    }while(current->next != NULL && current->age > newNode->age);
 
-    if(courant->next == NULL){ // insert betwen 2 node
-        courant->next = ready;
+    if(current->next == NULL){ // insert between 2 node
+        current->next = newNode;
         return head;
     }
-    before->next = ready; // insert to end
-    ready->next = courant;
+    prev->next = newNode; // insert to end
+    newNode->next = current;
     return head;
 }

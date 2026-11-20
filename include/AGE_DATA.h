@@ -3,8 +3,8 @@
 
 typedef struct{
     int nbPedestrians;
-    int nbPassagengers;
-    int nbDriver;
+    int nbPassengers;
+    int nbDrivers;
 }Person;
 
 typedef struct agenode{
