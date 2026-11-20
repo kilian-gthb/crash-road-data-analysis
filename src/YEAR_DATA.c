@@ -22,9 +22,9 @@ int max(int collisionID, int currentID){
 }
 
 
-YearStats* FillYearStats(char* file){
-    if(file == NULL) return NULL;
-    FILE* f = fopen(file, "r");
+YearStats* FillYearStats(char* filename){
+    if(filename == NULL) return NULL;
+    FILE* f = fopen(filename, "r");
     if(f == NULL) return NULL;
 
     YearStats* stats = InitializeYearStats();

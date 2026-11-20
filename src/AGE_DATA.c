@@ -54,6 +54,83 @@ void insertAgeNode(AgeNode* head, AgeNode* newNode){
     current->next = newNode;
 }
 
+AgeNode* fillAgeData(char* filename){
+    if(filename == NULL) return NULL;
+
+    FILE* f = fopen(filename, "r");
+    if(f == NULL) return NULL;
+
+    // Create the first node (age == -1)
+    AgeNode* head = InitAgeNode(-1);
+    if(head == NULL){
+        fclose(f);
+        return NULL;
+    }
+
+    char line[2048];
+    // Skip the header line
+    if(fgets(line, sizeof(line), f) == NULL){
+        free(head);
+        fclose(f);
+        return NULL;
+    }
+
+    char* separators = ";\n";
+
+    // Read file line by line
+    while(fgets(line, sizeof(line), f) != NULL) {
+        int accidentYear = 0;
+        int userType = 0;
+        int gender = 0;
+        int birthYear = 0;
+        
+        char* token = strtok(line, separators);
+        int col = 0;
+        while (token != NULL && col <= 7) {
+            if (col == 0) accidentYear = atoi(token);
+            else if (col == 4) userType = atoi(token);
+            else if (col == 6) gender = atoi(token);
+            else if (col == 7) birthYear = atoi(token);
+
+            token = strtok(NULL, separators);
+            col++;
+        }
+
+        // Validate extracted fields (skip missing/unknown values)
+        if(col < 8 || birthYear <= 0) continue;
+        if(gender != 1 && gender != 2) continue;
+        if(userType < 1 || userType > 3) continue;
+
+        int age = CalculateAge(accidentYear, birthYear);
+        if(age < 0) continue;
+
+        // Create temp node for this user
+        AgeNode* newNode = InitAgeNode(age);
+        if(newNode == NULL) {
+            freeAgeList(head);
+            fclose(f);
+            return NULL;
+        }
+
+        // Fill the right counter according to gender and user_type
+        Person* target = NULL;
+        if(gender == 1) target = &newNode->men;
+        else target = &newNode->women;
+
+        switch (userType) {
+            case DRIVER: target->nbDrivers = 1; break;
+            case PASSENGER: target->nbPassengers = 1; break;
+            case PEDESTRIAN: target->nbPedestrians = 1; break;
+        }
+
+        // Insert into the sorted linked list
+        insertAgeNode(head, newNode);
+    }
+
+    fclose(f);
+    return head;
+}
+
 int getFilteredCount(AgeNode* node, Filter filter){
     int total = 0;
     if(filter.showMen){
