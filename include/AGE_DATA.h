@@ -5,13 +5,22 @@ typedef struct{
     int nbPedestrians;
     int nbPassengers;
     int nbDrivers;
-}Person;
+} Person;
 
-typedef struct agenode{
+typedef struct AgeNode{
     int age;
     Person men;
     Person women;
-    struct agenode* next;
-}AgeNode;
+    struct AgeNode* next;
+} AgeNode;
+
+typedef struct{
+    int showMen;
+    int showWomen;
+    int showPedestrians;
+    int showPassengers;
+    int showDrivers;
+    int step; // 1 to 20
+} Filter;
 
 #endif

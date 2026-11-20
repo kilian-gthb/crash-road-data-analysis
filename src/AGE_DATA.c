@@ -53,3 +53,18 @@ void insertAgeNode(AgeNode* head, AgeNode* newNode){
     newNode->next = current->next;
     current->next = newNode;
 }
+
+int getFilteredCount(AgeNode* node, Filter filter){
+    int total = 0;
+    if(filter.showMen){
+        if(filter.showPedestrians) total += node->men.nbPedestrians;
+        if(filter.showPassengers)  total += node->men.nbPassengers;
+        if(filter.showDrivers)     total += node->men.nbDrivers;
+    }
+    if(filter.showWomen){
+        if(filter.showPedestrians) total += node->women.nbPedestrians;
+        if(filter.showPassengers)  total += node->women.nbPassengers;
+        if(filter.showDrivers)     total += node->women.nbDrivers;
+    }
+    return total;
+}

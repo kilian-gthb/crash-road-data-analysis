@@ -34,11 +34,11 @@ int selectYear(){
         
         itemsRead = scanf("%d%c", &choice, &nextChar);
 
-        if (itemsRead == 2 && nextChar == '\n' && (choice == 0 || (choice >= FIRST_YEAR && choice <= LAST_YEAR))){
+        if(itemsRead == 2 && nextChar == '\n' && (choice == 0 || (choice >= FIRST_YEAR && choice <= LAST_YEAR))){
             break;
         }
 
-        if (itemsRead != 2 || nextChar != '\n'){
+        if(itemsRead != 2 || nextChar != '\n'){
             int c;
             while((c = getchar()) != '\n' && c != EOF);
             if(c == EOF) return 0;
@@ -52,5 +52,41 @@ int selectYear(){
 }
 
 /* --AGE_DATA-- */
+
+int selectStep(){
+
+    int step = -1;
+    int itemsRead;
+    char nextChar;
+    int error = 0;
+
+    do {
+        if(error == 1){
+            printf(" Saisie invalide. Veuillez entrer un pas d'intervalle valide [1-20] ou 0 pour quitter.\n");
+        }
+
+        error = 0;
+
+        printf("\n Choisissez un pas entre 1 et 20 (0 pour quitter) : ");
+        nextChar = '\0'; // To avoid infinity loop
+        
+        itemsRead = scanf("%d%c", &step, &nextChar);
+
+        if(itemsRead == 2 && nextChar == '\n' && (step >= 0 && step <= 20)){
+            break;
+        }
+
+        if(itemsRead != 2 || nextChar != '\n'){
+            int c;
+            while((c = getchar()) != '\n' && c != EOF);
+            if(c == EOF) return -1;
+        }
+
+        error = 1;
+
+    } while(1);
+
+    return step;
+}
 
 /* --CRASH_DATA-- */
