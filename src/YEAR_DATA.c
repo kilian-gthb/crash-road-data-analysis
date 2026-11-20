@@ -71,20 +71,11 @@ YearStats* FillYearStats(char* file){
         
         // Increment the counter matching the severity code 
         switch (atoi(strToken)) {
-            case 1 :
-                stats[idx].uninjured++;
-                break;
-            case 2 :
-                stats[idx].killed++;
-                break;
-            case 3 :
-                stats[idx].seriouslyInjured++;
-                break;
-            case 4 :
-                stats[idx].sightlyInjured++;
-                break;
-            default:
-                break;
+            case UNINJURED : stats[idx].uninjured++; break;
+            case KILLED : stats[idx].killed++; break;
+            case SERIOUSLYINJURED : stats[idx].seriouslyInjured++; break;
+            case SLIGHTINJURED : stats[idx].sightlyInjured++; break;
+            default: break;
         }
     }
 
