@@ -17,8 +17,8 @@ typedef struct Vehicle{
 
 typedef struct Crash{
     int id;
-    struct * Crash fg;
-    struct * Crash fd;
+    struct Crash* lc;
+    struct Crash* rc;
     Vehicle * head_vehicle;
     int balance; 
 }Crash;
