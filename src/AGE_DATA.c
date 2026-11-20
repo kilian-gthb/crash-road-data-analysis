@@ -17,14 +17,17 @@ AgeNode* InitAgeNode(int age){
     return node;
 }
 
-AgeNode* insertAgeNode(AgeNode* head, AgeNode* newNode){
-    if (newNode == NULL) return head;
+void insertAgeNode(AgeNode* head, AgeNode* newNode){
+    if (head == NULL || newNode == NULL) return;
 
-    // Insert at the beginning if the list is empty or newNode is younger than head
-    if(head == NULL || newNode->age < head->age){
-        newNode->next = head;
-        return newNode;
-    } 
+    // Always update the global totals stored in the first node (age == -1)
+    head->men.nbPedestrians += newNode->men.nbPedestrians;
+    head->men.nbPassengers  += newNode->men.nbPassengers;
+    head->men.nbDrivers     += newNode->men.nbDrivers;
+
+    head->women.nbPedestrians += newNode->women.nbPedestrians;
+    head->women.nbPassengers  += newNode->women.nbPassengers;
+    head->women.nbDrivers     += newNode->women.nbDrivers;
 
     // Find the right position (stop just before a node with a greater age)
     AgeNode* current = head;
@@ -43,11 +46,10 @@ AgeNode* insertAgeNode(AgeNode* head, AgeNode* newNode){
         current->women.nbDrivers     += newNode->women.nbDrivers;
         
         free(newNode);
-        return head;
+        return;
     }
 
     // Otherwise, insert newNode right after current
     newNode->next = current->next;
     current->next = newNode;
-    return head;
 }
