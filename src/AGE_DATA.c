@@ -18,37 +18,36 @@ AgeNode* InitAgeNode(int age){
 }
 
 AgeNode* insertAgeNode(AgeNode* head, AgeNode* newNode){
-    if(head == NULL) return NULL;
+    if (newNode == NULL) return head;
 
-    AgeNode* prev = head;
-    AgeNode* current = prev;
-    if(head->age < newNode->age){ // insert to start
+    // Insert at the beginning if the list is empty or newNode is younger than head
+    if(head == NULL || newNode->age < head->age){
         newNode->next = head;
-        head = newNode;
         return newNode;
-    }
-    do{
-        prev = current;
-        if(current->age == newNode->age){
-            if(newNode->men.nbPedestrians) current->men.nbPedestrians +=1;
-            if(newNode->men.nbPassengers) current->men.nbPassengers +=1;
-            if(newNode->men.nbDrivers) current->men.nbDrivers +=1;
+    } 
 
-            if(newNode->women.nbPedestrians) current->women.nbPedestrians +=1;
-            if(newNode->women.nbPassengers) current->women.nbPassengers +=1;
-            if(newNode->women.nbDrivers) current->women.nbDrivers +=1;
-            
-            free(newNode);
-            return head;
-        }
+    // Find the right position (stop just before a node with a greater age)
+    AgeNode* current = head;
+    while(current->next != NULL && current->next->age <= newNode->age){
         current = current->next;
-    }while(current->next != NULL && current->age > newNode->age);
+    }
 
-    if(current->next == NULL){ // insert between 2 node
-        current->next = newNode;
+    // If the age already exists, merge statistics and free newNode    
+    if(current->age == newNode->age){
+        current->men.nbPedestrians += newNode->men.nbPedestrians;
+        current->men.nbPassengers  += newNode->men.nbPassengers;
+        current->men.nbDrivers     += newNode->men.nbDrivers;
+
+        current->women.nbPedestrians += newNode->women.nbPedestrians;
+        current->women.nbPassengers  += newNode->women.nbPassengers;
+        current->women.nbDrivers     += newNode->women.nbDrivers;
+        
+        free(newNode);
         return head;
     }
-    prev->next = newNode; // insert to end
-    newNode->next = current;
+
+    // Otherwise, insert newNode right after current
+    newNode->next = current->next;
+    current->next = newNode;
     return head;
 }
