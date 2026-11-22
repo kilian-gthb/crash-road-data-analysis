@@ -142,46 +142,61 @@ AgeNode* fillAgeData(char* filename){
     return head;
 }
 
-int getFilteredCount(AgeNode* node, Filter filter){
+
+int getGenderCount(Person p, Filter filter){
     int total = 0;
-    if(filter.showMen){
-        if(filter.showPedestrians) total += node->men.nbPedestrians;
-        if(filter.showPassengers)  total += node->men.nbPassengers;
-        if(filter.showDrivers)     total += node->men.nbDrivers;
-    }
-    if(filter.showWomen){
-        if(filter.showPedestrians) total += node->women.nbPedestrians;
-        if(filter.showPassengers)  total += node->women.nbPassengers;
-        if(filter.showDrivers)     total += node->women.nbDrivers;
-    }
+    if(filter.showPedestrians) total += p.nbPedestrians;
+    if(filter.showPassengers)  total += p.nbPassengers;
+    if(filter.showDrivers)     total += p.nbDrivers;
     return total;
 }
 
-void displayLinePyramid(float percentage, Filter filter, int* i, int nbVictims){
+
+int getFilteredCount(AgeNode* node, Filter filter){
+    int total = 0;
+    if(filter.showMen)   total += getGenderCount(node->men, filter);
+    if(filter.showWomen) total += getGenderCount(node->women, filter);
+    return total;
+}
+
+void displayLineSingle(float percentage, Filter filter, int* i, int nbVictims){
     if(percentage < 0.0 || percentage > 100.0){
         return;
     }
 
-    if(filter.showMen && filter.showWomen){
-        int j;
-        for(j = 0; j < HASHTAG_MAX - (percentage/100) * HASHTAG_MAX; j++){
-            printf(" ");
-        }
-        for(int k = 0; k < (percentage/100) * HASHTAG_MAX; k++){
-            printf("█"); 
-        }
-        // CHANGES VARIABLES (percentage, nbVictims)
-        printf(" |(%6d - %5.2f%%) %3d - %3d (%6d - %5.2f%%)| ", nbVictims, percentage, *i, *i + filter.step - 1, nbVictims, percentage);
-        printf("\n");
-    } else {
-            printf("%3d - %3d (%6d - %5.2f%%)|   ", *i, *i + filter.step - 1, nbVictims, percentage);
-            for(int j = 0; j < (percentage/100) * HASHTAG_MAX; j++){
-                printf("█");
-            }
-            printf("\n");
+    printf("%3d - %3d (%6d - %5.2f%%)|   ", *i, *i + filter.step - 1, nbVictims, percentage);
+    for(int j = 0; j < (percentage/100) * HASHTAG_MAX; j++){
+        printf("#");
     }
+    printf("\n");
     *i += filter.step;
 }
+
+void displayLineBoth(float pctM, float pctW, Filter filter, int* i, int nbVictimsM, int nbVictimsW){
+    if(pctM < 0.0 || pctM > 100.0 || pctW < 0.0 || pctW > 100.0){
+        return;
+    }
+
+    // Men Age pyramid
+    int j;
+    for(j = 0; j < HASHTAG_MAX - (pctM/100) * HASHTAG_MAX; j++){
+        printf(" ");
+    }
+    for(int k = 0; k < (pctM/100) * HASHTAG_MAX; k++){
+        printf("#"); 
+    }
+
+    printf(" |(%6d - %5.2f%%) %3d - %3d (%6d - %5.2f%%)| ", nbVictimsM, pctM, *i, *i + filter.step - 1, nbVictimsW, pctW);
+
+    // Women Age pyramid
+    for(int j = 0; j < (pctW/100) * HASHTAG_MAX; j++){
+        printf("#");
+    }
+    printf("\n");
+    *i += filter.step;
+}
+
+
 
 void displayAgePyramid(AgeNode* head, Filter filter){
     if(head == NULL) return;
@@ -194,9 +209,9 @@ void displayAgePyramid(AgeNode* head, Filter filter){
 
     AgeNode* current = head->next;
     int step = 0;
-    
-    if(filter.showMen && filter.showWomen){
-        printf("                    Hommes                              Femmes\n");
+    int both = filter.showMen && filter.showWomen;
+    if(both){
+        printf("                    Hommes                                             Femmes\n");
     } else {
         if(filter.showMen){
             printf("Men\n\n");
@@ -206,14 +221,23 @@ void displayAgePyramid(AgeNode* head, Filter filter){
     }
 
     while(current != NULL){
-        int sum = 0; 
+        int sumMen = 0, sumWomen = 0; 
         for(int i = 0; i < filter.step; i++){
             if(current == NULL) continue;
-            sum += getFilteredCount(current, filter);
+            if(filter.showMen) sumMen += getGenderCount(current->men, filter);
+            if(filter.showWomen) sumWomen += getGenderCount(current->women, filter);
             current = current->next;
         }
-        float percentage = ( (float)sum / bigTotal ) * 100;
-        displayLinePyramid(percentage, filter, &step, sum);
+       
+
+        float percentageMen = ( (float)sumMen / bigTotal ) * 100;
+        float percentageWomen = ( (float)sumWomen / bigTotal ) * 100;
+
+        if(both){
+            displayLineBoth(percentageMen, percentageWomen, filter, &step, sumMen, sumWomen);
+        } else {
+            displayLineSingle(percentageMen + percentageWomen, filter, &step, sumMen + sumWomen);
+        }
+       
     }
-  
 }
