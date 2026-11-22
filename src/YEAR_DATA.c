@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "YEAR_DATA.h"
+#include "constant.h"
 
 YearStats* InitializeYearStats(){
 
@@ -31,7 +32,7 @@ YearStats* FillYearStats(char* filename){
     if(stats == NULL) return NULL;
 
     
-    char str[2048];
+    char str[MAX_LINE_SIZE];
     // Skip the header line 
     fgets(str, sizeof(str),f); 
 

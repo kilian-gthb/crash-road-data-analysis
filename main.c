@@ -16,11 +16,11 @@ int main(int argc, char** argv){
 
     Mode mode = getMode(argv[1]);
 
+    displayHeader();
+    
     switch(mode){
         
         case YEAR_DATA: {
-            CLEAR_SCREEN();
-            displayHeader();
             YearStats* stats = FillYearStats(argv[2]);
             if(stats == NULL){
                 printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);

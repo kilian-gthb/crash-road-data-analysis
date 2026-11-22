@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "AGE_DATA.h"
+#include "constant.h"
 
 
 int CalculateAge(int accidentYear, int birthYear){
@@ -77,7 +78,7 @@ AgeNode* fillAgeData(char* filename){
         return NULL;
     }
 
-    char line[2048];
+    char line[MAX_LINE_SIZE];
     // Skip the header line
     if(fgets(line, sizeof(line), f) == NULL){
         free(head);
@@ -167,7 +168,7 @@ void displayLinePyramid(float percentage, Filter filter, int* i, int nbVictims){
             printf(" ");
         }
         for(int k = 0; k < (percentage/100) * HASHTAG_MAX; k++){
-            printf("#"); 
+            printf("█"); 
         }
         // CHANGES VARIABLES (percentage, nbVictims)
         printf(" |(%6d - %5.2f%%) %3d - %3d (%6d - %5.2f%%)| ", nbVictims, percentage, *i, *i + filter.step - 1, nbVictims, percentage);
@@ -175,7 +176,7 @@ void displayLinePyramid(float percentage, Filter filter, int* i, int nbVictims){
     } else {
             printf("%3d - %3d (%6d - %5.2f%%)|   ", *i, *i + filter.step - 1, nbVictims, percentage);
             for(int j = 0; j < (percentage/100) * HASHTAG_MAX; j++){
-                printf("#");
+                printf("█");
             }
             printf("\n");
     }

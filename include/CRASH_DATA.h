@@ -3,7 +3,7 @@
 
 
 typedef struct Victim{
-    struct Victim * next;
+    struct Victim* next;
     int age;
     int gender;
     int severity;
@@ -12,14 +12,14 @@ typedef struct Victim{
 typedef struct Vehicle{
     struct Vehicle * next;
     int purpose;
-    Victim * head_victime;
+    Victim* head_victime;
 }Vehicle; 
 
 typedef struct Crash{
     int id;
     struct Crash* lc;
     struct Crash* rc;
-    Vehicle * head_vehicle;
+    Vehicle* head_vehicle;
     int balance; 
 }Crash;
 
