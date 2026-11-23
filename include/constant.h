@@ -2,5 +2,6 @@
 #define CONSTANT_H
 
 #define MAX_LINE_SIZE 2048
+#define MAX_COLLISION_ID 99999999
 
 #endif

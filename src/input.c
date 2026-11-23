@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "YEAR_DATA.h"
+#include "constant.h"
 
 Mode getMode(char* mode){
     if(mode == NULL) return INVALIDE_MODE;
@@ -126,3 +127,44 @@ int selectFilter(){
 }
 
 /* --CRASH_DATA-- */
+
+long selectCrashID(){
+
+    int year = selectYear();
+    if(year <= 0) return 0;
+
+    int collisionID = -1;
+    int itemsRead;
+    char nextChar;
+    int error = 0;
+
+    do {
+        if(error == 1){
+            printf(" Saisie invalide.\n");
+        }
+
+        error = 0;
+
+        printf("\n Choisissez un ID de collision (1-%d, 0 pour quitter) : ", MAX_COLLISION_ID);
+        nextChar = '\0'; // To avoid infinity loop
+        
+        itemsRead = scanf("%d%c", &collisionID, &nextChar);
+
+        if(itemsRead == 2 && nextChar == '\n' && (collisionID >= 0 && collisionID <= MAX_COLLISION_ID)){
+            break;
+        }
+
+        if(itemsRead != 2 || nextChar != '\n'){
+            int c;
+            while((c = getchar()) != '\n' && c != EOF);
+            if(c == EOF) return -1;
+        }
+
+        error = 1;
+
+    } while(1);
+
+    if(collisionID == 0) return 0;
+
+    return year + 1000000 * collisionID;
+}
