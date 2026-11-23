@@ -1,7 +1,7 @@
 #ifndef AGEDATA_H
 #define AGEDATA_H
 
-#define HASHTAG_MAX 25
+#define HASHTAG_MAX 35
 
 typedef struct{
     int nbPedestrians;

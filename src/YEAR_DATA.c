@@ -86,7 +86,7 @@ YearStats* FillYearStats(char* filename){
 
 void displayStat(YearStats* tab, int indice){
     // TO UPGRADE
-    printf("\n Year : %d\n Number of accidents :%d;\n Number of deaths: %d;\n Number of seriously injured : %d;\n Number of slightly injured: %d;\n Number of uninjured : %d;\n",
+    printf("\n Year : %d\n Number of accidents :%d\n Number of deaths: %d\n Number of seriously injured : %d\n Number of slightly injured: %d\n Number of uninjured : %d\n",
     tab[indice].year,
     tab[indice].totalAccidents,
     tab[indice].killed,

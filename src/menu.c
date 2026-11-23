@@ -2,6 +2,7 @@
 
 #include "YEAR_DATA.h"
 #include "AGE_DATA.h"
+#include "display.h"
 
 void YEARDATAmenu(YearStats* stats){
     int choice;
@@ -31,6 +32,7 @@ void AGEDATAmenu(AgeNode* head){
     Filter filter = {.showMen = 1, .showWomen = 1, .showPedestrians = 1, .showPassengers = 1, .showDrivers = 1, .step = step};
 
     while(1){
+        displayHeader();
         displayAgePyramid(head, filter);
 
         printf("\n Modifier les filtres :\n");

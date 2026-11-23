@@ -12,11 +12,12 @@ typedef struct Victim{
 typedef struct Vehicle{
     struct Vehicle * next;
     int purpose;
+    int ID;
     Victim* head_victime;
-}Vehicle; 
+}Vehicle;
 
 typedef struct Crash{
-    int id;
+    unsigned long id;
     struct Crash* lc;
     struct Crash* rc;
     Vehicle* head_vehicle;

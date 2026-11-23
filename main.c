@@ -33,8 +33,6 @@ int main(int argc, char** argv){
         }
         
         case AGE_DATA: {
-            CLEAR_SCREEN();
-            displayHeader();
             AgeNode* head = fillAgeData(argv[2]);
             if(head == NULL){
                 printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
