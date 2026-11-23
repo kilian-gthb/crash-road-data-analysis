@@ -18,7 +18,7 @@ Victim* CreateVictim(int age, Gender gender, Severity severity){
     return new;
 }
 
-Vehicle* CreateVehicle(Purpose purpose, unsigned long ID, Victim* victim){
+Vehicle* CreateVehicle(Purpose purpose, long ID, Victim* victim){
     Vehicle* new = malloc(sizeof(Vehicle));
     if(new == NULL) return NULL;
 
@@ -30,7 +30,7 @@ Vehicle* CreateVehicle(Purpose purpose, unsigned long ID, Victim* victim){
     return new;
 }
 
-Crash* CreateCrash(unsigned long id, Vehicle* vehicle){
+Crash* CreateCrash(long id, Vehicle* vehicle){
     Crash* new = calloc(1, sizeof(Crash));
     if(new == NULL) return NULL;
 
@@ -64,7 +64,7 @@ int addVehicleOrVictim(Crash* crash, int vehicleID, Purpose purpose, Victim* vic
     return 1;
 }
 
-Crash* findOrInsertCrash(Crash* root, Purpose purpose, Victim* victim, unsigned long crashID, int vehicleID, int* h){
+Crash* findOrInsertCrash(Crash* root, Purpose purpose, Victim* victim, long crashID, int vehicleID, int* h){
     // Crash doesn't exist yet
     if(root == NULL){
         Vehicle* vehicle = CreateVehicle(purpose, vehicleID, victim);

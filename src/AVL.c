@@ -71,7 +71,7 @@ Crash* balanceAVL(Crash* root){
     return root;
 }
 
-Crash* searchCrash(Crash* root, unsigned long crashID){
+Crash* searchCrash(Crash* root, long crashID){
     if (root == NULL) return NULL;
     if (crashID == root->id) return root;
     if (crashID < root->id) return searchCrash(root->lc, crashID);

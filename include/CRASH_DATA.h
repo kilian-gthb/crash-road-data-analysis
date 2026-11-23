@@ -17,7 +17,7 @@ typedef struct Vehicle{
 }Vehicle;
 
 typedef struct Crash{
-    unsigned long id;
+    long id;
     struct Crash* lc;
     struct Crash* rc;
     Vehicle* head_vehicle;
@@ -33,7 +33,7 @@ typedef enum{
 } Purpose;
 
 Crash* balanceAVL(Crash* root);
-Crash* searchCrash(Crash* root, unsigned long crashID);
+Crash* searchCrash(Crash* root, long crashID);
 long selectCrashID();
 void displayCrash(Crash* crash);
 void CRASHDATAmenu(Crash* root);

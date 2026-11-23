@@ -36,8 +36,8 @@ void displayCrash(Crash* crash){
     if(crash == NULL){
         printf(" Accident introuvable.\n");
     }
-    
-    printf("\n === Accident n°%lu ===\n", crash->id);
+
+    printf("\n === Accident n°%ld ===\n", crash->id);
 
     Vehicle* currentVehicle = crash->head_vehicle;
     while (currentVehicle != NULL) {
