@@ -4,4 +4,16 @@
 #define MAX_LINE_SIZE 2048
 #define MAX_COLLISION_ID 99999999
 
+typedef enum{ 
+    UNINJURED = 1, 
+    KILLED = 2, 
+    SERIOUSLYINJURED = 3,
+    SLIGHTINJURED = 4
+} Severity; 
+
+typedef enum{
+    MEN = 1,
+    WOMEN = 2
+} Gender;
+
 #endif

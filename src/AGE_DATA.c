@@ -6,10 +6,6 @@
 #include "constant.h"
 
 
-int CalculateAge(int accidentYear, int birthYear){
-    return (accidentYear - birthYear);
-}
-
 AgeNode* InitAgeNode(int age){
 
     AgeNode* node = calloc(1,sizeof(AgeNode));

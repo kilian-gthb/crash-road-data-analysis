@@ -2,6 +2,7 @@
 
 #include "YEAR_DATA.h"
 #include "AGE_DATA.h"
+#include "CRASH_DATA.h"
 #include "display.h"
 
 void YEARDATAmenu(YearStats* stats){
@@ -75,6 +76,14 @@ void AGEDATAmenu(AgeNode* head){
     }
 }
 
-void CRASHDATAmenu(){
-
+void CRASHDATAmenu(Crash* root){
+    while(1){
+        unsigned long crashID = selectCrashID();
+        if (crashID <= 0) {
+            printf(" Fin du programme.\n");
+            break;
+        }
+        Crash* found = searchCrash(root, crashID);
+        displayCrash(found);
+    }
 }

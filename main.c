@@ -3,6 +3,7 @@
 
 #include "YEAR_DATA.h"
 #include "AGE_DATA.h"
+#include "CRASH_DATA.h"
 #include "mode.h"
 #include "display.h"
 
@@ -46,6 +47,14 @@ int main(int argc, char** argv){
         }
 
         case CRASH_DATA: {
+            /*Crash* root = fillCrashData(argv[2]);
+            if(root == NULL){
+                printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+                return 1;
+            }
+
+            CRASHDATAmenu(root);
+            freeCrashAVL(root);*/
             break;
 
         }

@@ -16,13 +16,6 @@ typedef struct{
     int sightlyInjured;
 } YearStats;
 
-typedef enum{ 
-    UNINJURED = 1, 
-    KILLED = 2, 
-    SERIOUSLYINJURED = 3,
-    SLIGHTINJURED = 4
-} Severity; 
-
 int selectYear();
 Mode getMode(char* mode);
 void YEARDATAmenu(YearStats* stats);

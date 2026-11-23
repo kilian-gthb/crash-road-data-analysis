@@ -3,3 +3,94 @@
 #include <string.h>
 
 #include "CRASH_DATA.h"
+#include "constant.h"
+#include "utils.h"
+
+Victim* CreateVictim(int age, Gender gender, Severity severity){
+    Victim* new = malloc(sizeof(Victim));
+    if(new == NULL) return NULL;
+
+    new->age = age;
+    new->gender = gender;
+    new->severity = severity;
+    new->next = NULL;
+
+    return new;
+}
+
+Vehicle* CreateVehicle(Purpose purpose, unsigned long ID, Victim* victim){
+    Vehicle* new = malloc(sizeof(Vehicle));
+    if(new == NULL) return NULL;
+
+    new->purpose = purpose;
+    new->id = ID;
+    new->head_victim = victim;
+    new->next = NULL;
+
+    return new;
+}
+
+Crash* CreateCrash(unsigned long id, Vehicle* vehicle){
+    Crash* new = calloc(1, sizeof(Crash));
+    if(new == NULL) return NULL;
+
+    new->id = id;
+    new->head_vehicle = vehicle;
+
+    return new;
+}
+
+// Add the victim in the right vehicle (or create the vehicle if it doesn't exist yet)
+int addVehicleOrVictim(Crash* crash, int vehicleID, Purpose purpose, Victim* victim){
+    if(crash == NULL || victim == NULL) return 0;
+
+    Vehicle* cur = crash->head_vehicle;
+    while(cur != NULL) {
+        if(cur->id == vehicleID){
+            // Vehicle already exist
+            victim->next = cur->head_victim;
+            cur->head_victim = victim;
+            return 1;
+        }
+        cur = cur->next;
+    }
+
+    // Otherwise, we create a new vehicule and insert it at the start of the list
+    Vehicle* newVehicle = CreateVehicle(purpose, vehicleID, victim);
+    if(newVehicle == NULL) return 0;
+
+    newVehicle->next = crash->head_vehicle;
+    crash->head_vehicle = newVehicle;
+    return 1;
+}
+
+Crash* findOrInsertCrash(Crash* root, Purpose purpose, Victim* victim, unsigned long crashID, int vehicleID, int* h){
+    // Crash doesn't exist yet
+    if(root == NULL){
+        Vehicle* vehicle = CreateVehicle(purpose, vehicleID, victim);
+        if(vehicle == NULL){ *h = 0; return NULL;}
+        Crash* newCrash = CreateCrash(crashID, vehicle);
+        if(newCrash == NULL){ free(vehicle); *h = 0; return NULL;} 
+        *h = 1;
+        return newCrash;
+    }
+    if(crashID > root->id) root->rc = findOrInsertCrash(root->rc, purpose, victim, crashID, vehicleID, h);
+    else if(crashID < root->id){
+        root->lc = findOrInsertCrash(root->lc, purpose, victim, crashID, vehicleID, h);
+        *h = -*h;
+    }
+    else{
+        // Crash already exist
+        *h = 0;
+        addVehicleOrVictim(root, vehicleID, purpose, victim);
+        return root;
+    }
+
+    if(*h != 0){
+        root->balance += *h;
+        root = balanceAVL(root);
+        if(root->balance == 0) *h = 0;
+        else *h = 1;
+    }
+    return root;
+}

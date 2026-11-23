@@ -3,17 +3,17 @@
 
 
 typedef struct Victim{
-    struct Victim* next;
     int age;
     int gender;
     int severity;
+    struct Victim* next;
 }Victim;
 
 typedef struct Vehicle{
-    struct Vehicle * next;
     int purpose;
-    int ID;
-    Victim* head_victime;
+    int id;
+    Victim* head_victim;
+    struct Vehicle* next;
 }Vehicle;
 
 typedef struct Crash{
@@ -24,5 +24,19 @@ typedef struct Crash{
     int balance; 
 }Crash;
 
+typedef enum{
+    HOMETOWORK = 1,
+    HOMETOSCHOOL = 2,
+    SHOPPING = 3,
+    BUISNESSTRAVEL = 4,
+    LEISURE = 5
+} Purpose;
+
+Crash* balanceAVL(Crash* root);
+Crash* searchCrash(Crash* root, unsigned long crashID);
+long selectCrashID();
+void displayCrash(Crash* crash);
+void CRASHDATAmenu(Crash* root);
+void freeCrashAVL(Crash* root);
 
 #endif
