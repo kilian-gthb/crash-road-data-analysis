@@ -35,6 +35,7 @@ void displayPurpose(Purpose p){
 void displayCrash(Crash* crash){
     if(crash == NULL){
         printf(" Accident introuvable.\n");
+        return;
     }
 
     printf("\n === Accident n°%ld ===\n", crash->id);

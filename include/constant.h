@@ -3,6 +3,7 @@
 
 #define MAX_LINE_SIZE 2048
 #define MAX_COLLISION_ID 99999999
+#define COLLISION_ID_FACTOR 100000000
 
 typedef enum{ 
     UNINJURED = 1, 

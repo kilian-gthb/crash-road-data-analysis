@@ -166,5 +166,5 @@ long selectCrashID(){
 
     if(collisionID == 0) return 0;
 
-    return year + 1000000 * collisionID;
+    return ((long)year * COLLISION_ID_FACTOR) + collisionID;
 }

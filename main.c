@@ -47,16 +47,15 @@ int main(int argc, char** argv){
         }
 
         case CRASH_DATA: {
-            /*Crash* root = fillCrashData(argv[2]);
+            Crash* root = fillCrashData(argv[2]);
             if(root == NULL){
                 printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
                 return 1;
             }
 
             CRASHDATAmenu(root);
-            freeCrashAVL(root);*/
+            freeCrashAVL(root);
             break;
-
         }
 
         default: {
