@@ -21,5 +21,6 @@ Mode getMode(char* mode);
 void YEARDATAmenu(YearStats* stats);
 YearStats* FillYearStats(char* filename);
 void displayStat(YearStats* stats, int index);
+void progressBar(float size);
 
 #endif

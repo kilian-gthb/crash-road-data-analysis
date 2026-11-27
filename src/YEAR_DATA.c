@@ -83,14 +83,23 @@ YearStats* FillYearStats(char* filename){
     fclose(f);
     return stats;
 }
-
+void progressBar(float size){
+    for(int i = 0; i < (int)size; i ++){
+        printf("█");
+    }
+    printf(" %0.1f %% ", size);
+}
 void displayStat(YearStats* tab, int indice){
-    // TO UPGRADE
-    printf("\n Year : %d\n Number of accidents :%d\n Number of deaths: %d\n Number of seriously injured : %d\n Number of slightly injured: %d\n Number of uninjured : %d\n",
-    tab[indice].year,
-    tab[indice].totalAccidents,
-    tab[indice].killed,
-    tab[indice].seriouslyInjured,
-    tab[indice].sightlyInjured,
-    tab[indice].uninjured);
+    // TO UPGRATE
+    int total = tab[indice].killed + tab[indice].seriouslyInjured + tab[indice].sightlyInjured + tab[indice].uninjured;
+    printf("\n              | Year : %d  -  Number of accidents :%d |\n" , tab[indice].year, tab[indice].totalAccidents);
+    printf("\n Number of deaths: %d              🕊 |", tab[indice].killed);
+    progressBar(((((float)tab[indice].killed) / total) * 100));
+    printf("\n Number of seriously injured : %d 🏥|", tab[indice].seriouslyInjured);
+    progressBar(((((float)tab[indice].seriouslyInjured) / total) * 100));
+    printf("\n Number of slightly injured: %d   🤕|", tab[indice].sightlyInjured);
+    progressBar(((((float)tab[indice].sightlyInjured) / total) * 100));
+    printf("\n Number of uninjured : %d         😇|", tab[indice].uninjured);
+    progressBar(((((float)tab[indice].uninjured) / total) * 100));
+    printf("\n");
 }
