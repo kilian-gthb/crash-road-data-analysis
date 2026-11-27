@@ -36,6 +36,7 @@ int CalculateAge(int accidentYear, int birthYear);
 AgeNode* InitAgeNode(int age);
 void insertAgeNode(AgeNode* head, AgeNode* newNode);
 AgeNode* fillAgeData(char* filename);
+int getGenderCount(Person p, Filter filter);
 int getFilteredCount(AgeNode* node, Filter filter);
 void freeAgeList(AgeNode* head);
 void AGEDATAmenu(AgeNode* head);

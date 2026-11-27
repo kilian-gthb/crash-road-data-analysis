@@ -11,7 +11,7 @@ YearStats* InitializeYearStats(){
     if(stats == NULL) return NULL;
 
     for(int i = 0; i < SIZE; i++){
-        stats[i].year = 2005 + i;
+        stats[i].year = FIRST_YEAR + i;
     }
 
     return stats;
@@ -25,57 +25,57 @@ int max(int collisionID, int currentID){
 
 YearStats* FillYearStats(char* filename){
     if(filename == NULL) return NULL;
+
     FILE* f = fopen(filename, "r");
     if(f == NULL) return NULL;
 
     YearStats* stats = InitializeYearStats();
-    if(stats == NULL) return NULL;
+    if(stats == NULL){
+        fclose(f);
+        return NULL;
+    } 
 
     
-    char str[MAX_LINE_SIZE];
+    char line[MAX_LINE_SIZE];
     // Skip the header line 
-    fgets(str, sizeof(str),f); 
+    if(fgets(line, sizeof(line),f) == NULL){
+        free(stats);
+        fclose(f);
+        return NULL;
+    }
 
     // Process the file line by line
-    while(fgets(str, sizeof(str), f) != NULL){
-        char * separators = ";\n";
-        // Extract the first field of the line (year)
-        char * strToken = strtok ( str, separators ); 
+    while(fgets(line, sizeof(line), f) != NULL){
+        int accidentYear = 0;
+        int collisionID = 0;
+        int severity = 0;
 
-        // skip the line if the field is missing or the year of out range
-        if(strToken == NULL || atoi(strToken) < FIRST_YEAR || atoi(strToken) > LAST_YEAR){
-            continue;
+        char* ptr = line;
+        int col = 0;
+
+        while(ptr != NULL && col <= NB_COLS - 4){
+            char* next = strchr(ptr, ';');
+            if (next != NULL) *next = '\0';
+
+            if (col == 0) accidentYear = atoi(ptr);
+            else if (col == 1) collisionID = atoi(ptr);
+            else if (col == 5) severity = atoi(ptr);
+
+            ptr = (next != NULL) ? next + 1 : NULL;
+            col++;
         }
 
-        int idx = atoi(strToken) - FIRST_YEAR;
+        if(accidentYear < FIRST_YEAR || accidentYear > LAST_YEAR) continue;
+        int index = accidentYear - FIRST_YEAR;
 
-        // Extract the second field (collision_ID)
-        strToken = strtok ( NULL, separators );
-        if(strToken == NULL){
-            continue;
-        }
-        int collisionID = atoi(strToken);
-         
-        // Keep the highest collision_ID seen for this year (used as the accident count)
-        stats[idx].totalAccidents = max(collisionID, stats[idx].totalAccidents);
-
-        // Skip the next 4 field to land on the severity field
-        for(int i = 0; i < 4; i++){
-            strToken = strtok ( NULL, separators );
-            if(strToken == NULL){
-                break;
-            }
-        }
-        if(strToken == NULL){
-            continue;
-        }
+        stats[index].totalAccidents = max(collisionID, stats[index].totalAccidents);
         
         // Increment the counter matching the severity code 
-        switch (atoi(strToken)) {
-            case UNINJURED : stats[idx].uninjured++; break;
-            case KILLED : stats[idx].killed++; break;
-            case SERIOUSLYINJURED : stats[idx].seriouslyInjured++; break;
-            case SLIGHTINJURED : stats[idx].sightlyInjured++; break;
+        switch (severity) {
+            case UNINJURED : stats[index].uninjured++; break;
+            case KILLED : stats[index].killed++; break;
+            case SERIOUSLYINJURED : stats[index].seriouslyInjured++; break;
+            case SLIGHTINJURED : stats[index].sightlyInjured++; break;
             default: break;
         }
     }

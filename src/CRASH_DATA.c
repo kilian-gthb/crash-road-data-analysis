@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <math.h>
 
 #include "CRASH_DATA.h"
 #include "constant.h"
@@ -99,7 +98,6 @@ Crash* findOrInsertCrash(Crash* root, Purpose purpose, Victim* victim, long cras
 long concatenateID(int year, int collision_id){ // Create crash id
     return ((long)year * COLLISION_ID_FACTOR) + collision_id;
 }
-
 
 Crash* fillCrashData(char* filename){
     if(filename == NULL) return NULL;
