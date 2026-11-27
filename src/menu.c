@@ -24,7 +24,7 @@ void YEARDATAmenu(YearStats* stats){
 
 void AGEDATAmenu(AgeNode* head){
     int step = selectStep();
-    if (step <= 0) {
+    if (step == 0) {
         printf(" Fin du programme.\n");
         return;
     }
@@ -46,7 +46,7 @@ void AGEDATAmenu(AgeNode* head){
         printf("  0. Quitter\n");
 
         int choice = selectFilter();
-        if(choice <= 0){
+        if(choice == 0){
             printf(" Fin du programme.\n");
             break;
         }
@@ -67,7 +67,7 @@ void AGEDATAmenu(AgeNode* head){
         } 
         else if(choice == 6){
             int newStep = selectStep();
-            if (newStep <= 0) {
+            if (newStep == 0) {
                 printf(" Fin du programme.\n");
                 break;
             }
@@ -79,7 +79,7 @@ void AGEDATAmenu(AgeNode* head){
 void CRASHDATAmenu(Crash* root){
     while(1){
         long crashID = selectCrashID();
-        if (crashID <= 0) {
+        if (crashID == 0) {
             printf(" Fin du programme.\n");
             break;
         }

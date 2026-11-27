@@ -16,17 +16,23 @@ AgeNode* InitAgeNode(int age){
     return node;
 }
 
+void mergeAgeStats(AgeNode* dest, AgeNode* src){
+    if(dest == NULL || src == NULL) return;
+
+    dest->men.nbPedestrians += src->men.nbPedestrians;
+    dest->men.nbPassengers  += src->men.nbPassengers;
+    dest->men.nbDrivers     += src->men.nbDrivers;
+
+    dest->women.nbPedestrians += src->women.nbPedestrians;
+    dest->women.nbPassengers  += src->women.nbPassengers;
+    dest->women.nbDrivers     += src->women.nbDrivers;
+}
+
 void insertAgeNode(AgeNode* head, AgeNode* newNode){
     if (head == NULL || newNode == NULL) return;
 
     // Always update the global totals stored in the first node (age == -1)
-    head->men.nbPedestrians += newNode->men.nbPedestrians;
-    head->men.nbPassengers  += newNode->men.nbPassengers;
-    head->men.nbDrivers     += newNode->men.nbDrivers;
-
-    head->women.nbPedestrians += newNode->women.nbPedestrians;
-    head->women.nbPassengers  += newNode->women.nbPassengers;
-    head->women.nbDrivers     += newNode->women.nbDrivers;
+    mergeAgeStats(head, newNode);
 
     // Find the right position (stop just before a node with a greater age)
     AgeNode* current = head;
@@ -36,14 +42,7 @@ void insertAgeNode(AgeNode* head, AgeNode* newNode){
 
     // If the age already exists, merge statistics and free newNode    
     if(current->age == newNode->age){
-        current->men.nbPedestrians += newNode->men.nbPedestrians;
-        current->men.nbPassengers  += newNode->men.nbPassengers;
-        current->men.nbDrivers     += newNode->men.nbDrivers;
-
-        current->women.nbPedestrians += newNode->women.nbPedestrians;
-        current->women.nbPassengers  += newNode->women.nbPassengers;
-        current->women.nbDrivers     += newNode->women.nbDrivers;
-        
+        mergeAgeStats(current, newNode);
         free(newNode);
         return;
     }
@@ -66,7 +65,7 @@ AgeNode* fillAgeData(char* filename){
     if(filename == NULL) return NULL;
 
     FILE* f = fopen(filename, "r");
-    if(f == NULL) return NULL;
+    if(f == NULL){ perror(filename);  return NULL; }
 
     // Create the first node (age == -1)
     AgeNode* head = InitAgeNode(-1);

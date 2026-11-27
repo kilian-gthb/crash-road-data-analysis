@@ -46,13 +46,13 @@ Crash* RightRotation(Crash* root){
 }
 
 Crash* DoubleLeftRotation(Crash* root){
-    if(root == NULL) return NULL;
+    if(root == NULL || root->rc == NULL) return NULL;
     root->rc = RightRotation(root->rc);
     return LeftRotation(root);
 }
 
 Crash* DoubleRightRotation(Crash* root){
-    if(root == NULL) return NULL;
+    if(root == NULL || root-> lc == NULL) return NULL;
     root->lc = LeftRotation(root->lc);
     return RightRotation(root);
 }
@@ -60,11 +60,11 @@ Crash* DoubleRightRotation(Crash* root){
 Crash* balanceAVL(Crash* root){
     if(root == NULL) return NULL;
     if(root->balance >= 2){
-        if(root->rc->balance < 0) return DoubleLeftRotation(root);
+        if( root->rc != NULL && root->rc->balance < 0) return DoubleLeftRotation(root);
         return LeftRotation(root);
     }
     else if(root->balance <= -2){
-        if(root->lc->balance > 0) return DoubleRightRotation(root);
+        if(root->lc != NULL && root->lc->balance > 0) return DoubleRightRotation(root);
         return RightRotation(root);
     }
 

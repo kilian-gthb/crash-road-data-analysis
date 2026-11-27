@@ -3,6 +3,7 @@
 
 #include "YEAR_DATA.h"
 #include "constant.h"
+#include "mode.h"
 
 Mode getMode(char* mode){
     if(mode == NULL) return INVALIDE_MODE;
@@ -80,7 +81,7 @@ int selectStep(){
         if(itemsRead != 2 || nextChar != '\n'){
             int c;
             while((c = getchar()) != '\n' && c != EOF);
-            if(c == EOF) return -1;
+            if(c == EOF) return 0;
         }
 
         error = 1;
@@ -99,7 +100,7 @@ int selectFilter(){
 
     do {
         if(error == 1){
-            printf(" Saisie invalide.\n");
+            printf(" Saisie invalide. Veuillez choisir un filtre valide.\n");
         }
 
         error = 0;
@@ -116,7 +117,7 @@ int selectFilter(){
         if(itemsRead != 2 || nextChar != '\n'){
             int c;
             while((c = getchar()) != '\n' && c != EOF);
-            if(c == EOF) return -1;
+            if(c == EOF) return 0;
         }
 
         error = 1;
@@ -140,7 +141,7 @@ long selectCrashID(){
 
     do {
         if(error == 1){
-            printf(" Saisie invalide.\n");
+            printf(" Saisie invalide. Veuillez saisir un identifiant valide.\n");
         }
 
         error = 0;
@@ -157,7 +158,7 @@ long selectCrashID(){
         if(itemsRead != 2 || nextChar != '\n'){
             int c;
             while((c = getchar()) != '\n' && c != EOF);
-            if(c == EOF) return -1;
+            if(c == EOF) return 0;
         }
 
         error = 1;

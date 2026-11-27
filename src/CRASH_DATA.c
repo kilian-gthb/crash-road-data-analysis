@@ -18,7 +18,7 @@ Victim* CreateVictim(int age, Gender gender, Severity severity){
     return new;
 }
 
-Vehicle* CreateVehicle(Purpose purpose, long ID, Victim* victim){
+Vehicle* CreateVehicle(Purpose purpose, int ID, Victim* victim){
     Vehicle* new = malloc(sizeof(Vehicle));
     if(new == NULL) return NULL;
 
@@ -103,13 +103,12 @@ Crash* fillCrashData(char* filename){
     if(filename == NULL) return NULL;
 
     FILE* file = fopen(filename, "r");
-    if(file == NULL) return NULL;
+    if(file == NULL){ perror(filename); return NULL; }
 
-    Crash* root = calloc(1, sizeof(Crash));
+    Crash* root = NULL;
     char line[MAX_LINE_SIZE];
     if(fgets(line, sizeof(line), file) == NULL){
         fclose(file);
-        free(root);
         return NULL;
     }
 

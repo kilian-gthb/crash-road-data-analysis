@@ -10,7 +10,7 @@ typedef enum{
     UNINJURED = 1, 
     KILLED = 2, 
     SERIOUSLYINJURED = 3,
-    SLIGHTYINJURED = 4
+    SLIGHTLYINJURED = 4
 } Severity; 
 
 typedef enum{

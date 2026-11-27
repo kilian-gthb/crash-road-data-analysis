@@ -27,7 +27,7 @@ YearStats* FillYearStats(char* filename){
     if(filename == NULL) return NULL;
 
     FILE* f = fopen(filename, "r");
-    if(f == NULL) return NULL;
+    if(f == NULL){ perror(filename); return NULL; }
 
     YearStats* stats = InitializeYearStats();
     if(stats == NULL){
@@ -76,7 +76,7 @@ YearStats* FillYearStats(char* filename){
             case UNINJURED : stats[index].uninjured++; break;
             case KILLED : stats[index].killed++; break;
             case SERIOUSLYINJURED : stats[index].seriouslyInjured++; break;
-            case SLIGHTYINJURED : stats[index].slightlyInjured++; break;
+            case SLIGHTLYINJURED : stats[index].slightlyInjured++; break;
             default: break;
         }
     }
@@ -91,16 +91,22 @@ void progressBar(float size){
     printf(" %0.1f %% ", size);
 }
 void displayStat(YearStats* tab, int indice){
-    // TO UPGRADE
     int total = tab[indice].killed + tab[indice].seriouslyInjured + tab[indice].slightlyInjured + tab[indice].uninjured;
+    if(total == 0){ printf("\n Aucune donnée disponible pour cette année.\n"); return;}
+
     printf("\n              | Année : %d  -  Nombre d'accidents :%d |\n" , tab[indice].year, tab[indice].totalAccidents);
+    
     printf("\n Nombre de morts : %-13d              🕊 |", tab[indice].killed);
     progressBar(((((float)tab[indice].killed) / total) * 100));
+    
     printf("\n Nombre de blessés graves : %-17d 🏥|", tab[indice].seriouslyInjured);
     progressBar(((((float)tab[indice].seriouslyInjured) / total) * 100));
+    
     printf("\n Nombre de blessés légers : %-15d   🤕|", tab[indice].slightlyInjured);
     progressBar(((((float)tab[indice].slightlyInjured) / total) * 100));
+    
     printf("\n Nombre de personnes indemnes : %d         😇|", tab[indice].uninjured);
     progressBar(((((float)tab[indice].uninjured) / total) * 100));
+    
     printf("\n");
 }

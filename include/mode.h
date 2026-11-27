@@ -8,5 +8,6 @@ typedef enum{
     CRASH_DATA
 } Mode;
 
+Mode getMode(char* mode);
 
 #endif

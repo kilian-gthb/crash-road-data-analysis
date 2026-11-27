@@ -24,7 +24,7 @@ int main(int argc, char** argv){
         case YEAR_DATA: {
             YearStats* stats = FillYearStats(argv[2]);
             if(stats == NULL){
-                printf(" Erreur : impossible de charger les donnees depuis %s\n", argv[2]);
+                fprintf(stderr, " Échec du chargement des données.\n");
                 return 1;
             }
 
@@ -36,7 +36,7 @@ int main(int argc, char** argv){
         case AGE_DATA: {
             AgeNode* head = fillAgeData(argv[2]);
             if(head == NULL){
-                printf(" Erreur : impossible de charger les donnees depuis %s\n", argv[2]);
+                fprintf(stderr, " Échec du chargement des données.\n");
                 return 1;
             }
 
@@ -49,7 +49,7 @@ int main(int argc, char** argv){
         case CRASH_DATA: {
             Crash* root = fillCrashData(argv[2]);
             if(root == NULL){
-                printf(" Erreur : impossible de charger les donnees depuis %s\n", argv[2]);
+                fprintf(stderr, " Échec du chargement des données.\n");
                 return 1;
             }
 
