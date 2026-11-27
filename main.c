@@ -11,7 +11,7 @@
 int main(int argc, char** argv){
 
     if(argc != 3) {
-        printf(" Pas assez d'arguments\n");  
+        printf(" Usage : ./CrashTech <YEAR_DATA|AGE_DATA|CRASH_DATA> <fichier.csv>\n");  
         return 1;
     }
 
@@ -24,7 +24,7 @@ int main(int argc, char** argv){
         case YEAR_DATA: {
             YearStats* stats = FillYearStats(argv[2]);
             if(stats == NULL){
-                printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+                printf(" Erreur : impossible de charger les donnees depuis %s\n", argv[2]);
                 return 1;
             }
 
@@ -36,7 +36,7 @@ int main(int argc, char** argv){
         case AGE_DATA: {
             AgeNode* head = fillAgeData(argv[2]);
             if(head == NULL){
-                printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+                printf(" Erreur : impossible de charger les donnees depuis %s\n", argv[2]);
                 return 1;
             }
 
@@ -49,7 +49,7 @@ int main(int argc, char** argv){
         case CRASH_DATA: {
             Crash* root = fillCrashData(argv[2]);
             if(root == NULL){
-                printf(" Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+                printf(" Erreur : impossible de charger les donnees depuis %s\n", argv[2]);
                 return 1;
             }
 

@@ -5,13 +5,14 @@ TARGET = CrashTech
 
 SRCS = main.c $(wildcard src/*.c)
 OBJS = $(SRCS:.c=.o)
+DEPS = $(wildcard include/*.h)
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	$(CC) $(OBJS) -o $(TARGET)
 
-%.o: %.c
+%.o: %.c $(DEPS)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
