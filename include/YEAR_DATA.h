@@ -13,7 +13,7 @@ typedef struct{
     int uninjured;
     int killed;
     int seriouslyInjured;
-    int sightlyInjured;
+    int slightlyInjured;
 } YearStats;
 
 int selectYear();

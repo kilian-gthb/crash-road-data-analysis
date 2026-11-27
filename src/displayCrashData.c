@@ -15,7 +15,7 @@ void displaySeverity(Severity severity) {
     switch (severity) {
         case 1:  printf("Indemne"); break;
         case 2:  printf("Tué"); break;
-        case 3:  printf("Blessé hospitalisé"); break;
+        case 3:  printf("Blessé grave"); break;
         case 4:  printf("Blessé léger"); break;
         default: printf("Inconnu"); break;
     }
