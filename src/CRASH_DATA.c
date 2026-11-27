@@ -100,34 +100,48 @@ long concatenateID(int year, int collision_id){ // Create crash id
     return ((long)year * COLLISION_ID_FACTOR) + collision_id;
 }
 
-Crash * fillCrashData(char* filename){
+
+Crash* fillCrashData(char* filename){
     if(filename == NULL) return NULL;
+
     FILE* file = fopen(filename, "r");
-    if(file == NULL){
-        printf("error \n");
+    if(file == NULL) return NULL;
+
+    Crash* root = calloc(1, sizeof(Crash));
+    char line[MAX_LINE_SIZE];
+    if(fgets(line, sizeof(line), file) == NULL){
+        fclose(file);
+        free(root);
         return NULL;
     }
-    Crash* root = NULL;
 
+    int field[NB_COLS];
+    Victim* victim = NULL;
     int h = 0;
-    char line[MAX_LINE_SIZE];
-    fgets(line, sizeof(line), file); // skip first line
 
-    int year, collision_id, vehicleID, location, user_type, severity, gender, birth_year, purpose;
-    Victim * victim = NULL;
-    
-    // read evry line and call to fill avl
     while(fgets(line, sizeof(line), file) != NULL){
-        if (sscanf(line, "%d;%d;%d;%d;%d;%d;%d;%d;%d",
-               &year, &collision_id, &vehicleID, &location, &user_type, &severity, &gender, &birth_year, &purpose) != 9) { continue; }
-        
-        int age = CalculateAge(year, birth_year);
-        victim = CreateVictim(age, gender, severity);
-        long crashID = concatenateID(year, collision_id);
+        char* ptr = line;
+        int col = 0;
+        while (ptr != NULL && col < NB_COLS) {
+            char* next = strchr(ptr, ';');
+            if(next != NULL){
+                *next = '\0';
+            }
+            field[col] = atoi(ptr);
+            if(next != NULL) ptr = next + 1;
+            else ptr = NULL;
+            col++;
+        }
 
+        int age = CalculateAge(field[0], field[7]);
+        victim = CreateVictim(age, field[6], field[5]);
+        long crashID = concatenateID(field[0],field[1]);
+       
+        
         if(victim == NULL) printf("error victim \n");
-        root = findOrInsertCrash(root, purpose, victim, crashID, vehicleID, &h);
+        root = findOrInsertCrash(root, field[8], victim, crashID, field[2], &h);
     }
+
     fclose(file);
     return root;
 }
