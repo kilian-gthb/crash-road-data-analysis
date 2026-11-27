@@ -1,8 +1,6 @@
 #ifndef YEARDATA_H
 #define YEARDATA_H
 
-#include "mode.h"
-
 #define SIZE 20
 #define FIRST_YEAR 2005
 #define LAST_YEAR 2024

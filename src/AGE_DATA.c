@@ -84,34 +84,26 @@ AgeNode* fillAgeData(char* filename){
 
     // Read file line by line
     while(fgets(line, sizeof(line), f) != NULL) {
-        int accidentYear = 0;
-        int userType = 0;
-        int gender = 0;
-        int birthYear = 0;
-        
+        int fields[NB_COLS] = {0};
         char* ptr = line;
         int col = 0;
-        while (ptr != NULL && col <= NB_COLS - 2) {
+
+        while (ptr != NULL && col <= COL_BIRTH_YEAR) {
             char* next = strchr(ptr, ';');
             if(next != NULL) *next = '\0';
-            if (col == 0) accidentYear = atoi(ptr);
-            else if (col == 4) userType = atoi(ptr);
-            else if (col == 6) gender = atoi(ptr);
-            else if (col == 7) birthYear = atoi(ptr);
 
-            if(next != NULL){
-                ptr = next + 1;
-            }
+            fields[col] = atoi(ptr);
+            if(next != NULL) ptr = next + 1;
             else ptr = NULL;
             col++;
         }
 
         // Validate extracted fields (skip missing/unknown values)
-        if(col < NB_COLS - 1 || birthYear <= 0) continue;
-        if(gender != MEN && gender != WOMEN) continue;
-        if(userType < 1 || userType > 3) continue;
+        if(col <= COL_BIRTH_YEAR || fields[COL_BIRTH_YEAR] <= 0) continue;
+        if(fields[COL_GENDER] != MEN && fields[COL_GENDER] != WOMEN) continue;
+        if(fields[COL_USER_TYPE] < 1 || fields[COL_USER_TYPE] > 3) continue;
 
-        int age = CalculateAge(accidentYear, birthYear);
+        int age = CalculateAge(fields[COL_YEAR], fields[COL_BIRTH_YEAR]);
         if(age < 0 || age > 200) continue;
 
         // Create temp node for this user
@@ -124,10 +116,10 @@ AgeNode* fillAgeData(char* filename){
 
         // Fill the right counter according to gender and user_type
         Person* target = NULL;
-        if(gender == 1) target = &newNode->men;
+        if(fields[COL_GENDER] == 1) target = &newNode->men;
         else target = &newNode->women;
 
-        switch(userType){
+        switch(fields[COL_USER_TYPE]){
             case DRIVER: target->nbDrivers = 1; break;
             case PASSENGER: target->nbPassengers = 1; break;
             case PEDESTRIAN: target->nbPedestrians = 1; break;

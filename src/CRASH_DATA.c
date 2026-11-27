@@ -112,31 +112,39 @@ Crash* fillCrashData(char* filename){
         return NULL;
     }
 
-    int field[NB_COLS];
     Victim* victim = NULL;
     int h = 0;
 
     while(fgets(line, sizeof(line), file) != NULL){
+        int fields[NB_COLS] = {0};
         char* ptr = line;
         int col = 0;
+
         while (ptr != NULL && col < NB_COLS) {
             char* next = strchr(ptr, ';');
-            if(next != NULL){
-                *next = '\0';
-            }
-            field[col] = atoi(ptr);
+            if(next != NULL) *next = '\0';
+
+            fields[col] = atoi(ptr);
             if(next != NULL) ptr = next + 1;
             else ptr = NULL;
             col++;
         }
 
-        int age = CalculateAge(field[0], field[7]);
-        victim = CreateVictim(age, field[6], field[5]);
-        long crashID = concatenateID(field[0],field[1]);
-       
+        if(col < NB_COLS) continue;
+
+        int age = CalculateAge(fields[COL_YEAR], fields[COL_BIRTH_YEAR]);
+        if(age < 0 || age > 200) continue;
+
+        victim = CreateVictim(age, fields[COL_GENDER], fields[COL_SEVERITY]);
+        if(victim == NULL){
+            fprintf(stderr, "Erreur d'allocation mémoire (Victim).\n");
+            freeCrashAVL(root);
+            fclose(file);
+            return NULL;
+        }
         
-        if(victim == NULL) printf("error victim \n");
-        root = findOrInsertCrash(root, field[8], victim, crashID, field[2], &h);
+        long crashID = concatenateID(fields[COL_YEAR], fields[COL_COLLISION_ID]);
+        root = findOrInsertCrash(root, fields[COL_PURPOSE], victim, crashID, fields[COL_VEHICLE_ID], &h);
     }
 
     fclose(file);

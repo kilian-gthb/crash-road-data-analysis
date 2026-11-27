@@ -4,7 +4,19 @@
 #define MAX_LINE_SIZE 2048
 #define MAX_COLLISION_ID 99999999
 #define COLLISION_ID_FACTOR 100000000
-#define NB_COLS 9
+
+typedef enum {
+    COL_YEAR = 0,
+    COL_COLLISION_ID,
+    COL_VEHICLE_ID,
+    COL_UNUSED,
+    COL_USER_TYPE,
+    COL_SEVERITY,
+    COL_GENDER,
+    COL_BIRTH_YEAR,
+    COL_PURPOSE,
+    NB_COLS
+} CsvColumn;
 
 typedef enum{ 
     UNINJURED = 1, 

@@ -46,33 +46,27 @@ YearStats* FillYearStats(char* filename){
 
     // Process the file line by line
     while(fgets(line, sizeof(line), f) != NULL){
-        int accidentYear = 0;
-        int collisionID = 0;
-        int severity = 0;
-
+        int fields[NB_COLS] = {0};
         char* ptr = line;
         int col = 0;
 
-        while(ptr != NULL && col <= NB_COLS - 4){
+        while(ptr != NULL && col <= COL_SEVERITY){
             char* next = strchr(ptr, ';');
             if (next != NULL) *next = '\0';
 
-            if (col == 0) accidentYear = atoi(ptr);
-            else if (col == 1) collisionID = atoi(ptr);
-            else if (col == 5) severity = atoi(ptr);
-
+            fields[col] = atoi(ptr);
             if(next != NULL) ptr = next + 1;
             else ptr = NULL;
             col++;
         }
 
-        if(accidentYear < FIRST_YEAR || accidentYear > LAST_YEAR) continue;
-        int index = accidentYear - FIRST_YEAR;
+        if(fields[COL_YEAR] < FIRST_YEAR || fields[COL_YEAR] > LAST_YEAR) continue;
+        int index = fields[COL_YEAR] - FIRST_YEAR;
 
-        stats[index].totalAccidents = max(collisionID, stats[index].totalAccidents);
+        stats[index].totalAccidents = max(fields[COL_COLLISION_ID], stats[index].totalAccidents);
         
         // Increment the counter matching the severity code 
-        switch (severity) {
+        switch (fields[COL_SEVERITY]) {
             case UNINJURED : stats[index].uninjured++; break;
             case KILLED : stats[index].killed++; break;
             case SERIOUSLYINJURED : stats[index].seriouslyInjured++; break;
