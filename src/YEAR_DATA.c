@@ -61,7 +61,8 @@ YearStats* FillYearStats(char* filename){
             else if (col == 1) collisionID = atoi(ptr);
             else if (col == 5) severity = atoi(ptr);
 
-            ptr = (next != NULL) ? next + 1 : NULL;
+            if(next != NULL) ptr = next + 1;
+            else ptr = NULL;
             col++;
         }
 

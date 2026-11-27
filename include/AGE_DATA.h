@@ -32,7 +32,6 @@ typedef enum{
 } UserType; 
 
 
-int CalculateAge(int accidentYear, int birthYear);
 AgeNode* InitAgeNode(int age);
 void insertAgeNode(AgeNode* head, AgeNode* newNode);
 AgeNode* fillAgeData(char* filename);
