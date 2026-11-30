@@ -1,13 +1,15 @@
 #ifndef CRASHDATA_H
 #define CRASHDATA_H
 
+#include "constant.h"
 
 typedef struct Victim{
     int age;
-    int gender;
-    int severity;
+    Gender gender;
+    Severity severity;
+    User_type user_type;
     struct Victim* next;
-}Victim;
+}Victim; 
 
 typedef struct Vehicle{
     int purpose;

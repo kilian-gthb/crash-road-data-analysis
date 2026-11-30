@@ -9,7 +9,7 @@ typedef enum {
     COL_YEAR = 0,
     COL_COLLISION_ID,
     COL_VEHICLE_ID,
-    COL_UNUSED,
+    COL_LOCATION,
     COL_USER_TYPE,
     COL_SEVERITY,
     COL_GENDER,
@@ -29,5 +29,11 @@ typedef enum{
     MEN = 1,
     WOMEN = 2
 } Gender;
+
+typedef enum{
+    DRIVER = 1,
+    PASSENGER = 2,
+    PEDESTRIAN = 3
+}User_type;
 
 #endif

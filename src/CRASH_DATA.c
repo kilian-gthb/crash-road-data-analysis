@@ -6,13 +6,14 @@
 #include "constant.h"
 #include "utils.h"
 
-Victim* CreateVictim(int age, Gender gender, Severity severity){
+Victim* CreateVictim(int age, Gender gender, Severity severity, User_type user_type){
     Victim* new = malloc(sizeof(Victim));
     if(new == NULL) return NULL;
 
     new->age = age;
     new->gender = gender;
     new->severity = severity;
+    new->user_type = user_type;
     new->next = NULL;
 
     return new;
@@ -135,7 +136,7 @@ Crash* fillCrashData(char* filename){
         int age = CalculateAge(fields[COL_YEAR], fields[COL_BIRTH_YEAR]);
         if(age < 0 || age > 200) continue;
 
-        victim = CreateVictim(age, fields[COL_GENDER], fields[COL_SEVERITY]);
+        victim = CreateVictim(age, fields[COL_GENDER], fields[COL_SEVERITY], fields[COL_USER_TYPE]);
         if(victim == NULL){
             fprintf(stderr, "Erreur d'allocation mémoire (Victim).\n");
             freeCrashAVL(root);
