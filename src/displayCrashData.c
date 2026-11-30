@@ -32,6 +32,15 @@ void displayPurpose(Purpose p){
     }
 }
 
+void displayUser_type(User_type user_type) {
+    switch (user_type) {
+        case DRIVER:  printf("Conducteur"); break;
+        case PASSENGER:  printf("Passager"); break;
+        case PEDESTRIAN:  printf("Piéton"); break;
+        default: printf("Inconnu"); break;
+    }
+}
+
 void displayCrash(Crash* crash){
     if(crash == NULL){
         printf(" Accident introuvable.\n");
@@ -51,6 +60,8 @@ void displayCrash(Crash* crash){
             displayGender(currentVictim->gender);
             printf(" | Gravité : ");
             displaySeverity(currentVictim->severity);
+            printf(" | Type de victime : ");
+            displayUser_type(currentVictim->user_type);
             printf("\n");
 
             currentVictim = currentVictim->next;

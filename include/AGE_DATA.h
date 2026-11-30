@@ -25,13 +25,6 @@ typedef struct{
     int step; // 1 to 20
 } Filter;
 
-typedef enum{
-    DRIVER = 1, 
-    PASSENGER = 2, 
-    PEDESTRIAN = 3 
-} UserType; 
-
-
 AgeNode* InitAgeNode(int age);
 void insertAgeNode(AgeNode* head, AgeNode* newNode);
 AgeNode* fillAgeData(char* filename);
