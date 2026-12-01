@@ -78,29 +78,50 @@ YearStats* FillYearStats(char* filename){
     fclose(f);
     return stats;
 }
+
 void progressBar(float size){
-    for(int i = 0; i < (int)size; i ++){
+    for(int i = 0; i < (int)size; i++){
         printf("█");
     }
-    printf(" %0.1f %% ", size);
+    for(int i = 0; i < BAR_WIDTH - (int)size; i++){
+        printf(" ");
+    }
+    printf(" %4.1f %% ", size);
 }
-void displayStat(YearStats* tab, int indice){
-    int total = tab[indice].killed + tab[indice].seriouslyInjured + tab[indice].slightlyInjured + tab[indice].uninjured;
-    if(total == 0){ printf("\n Aucune donnée disponible pour cette année.\n"); return;}
 
-    printf("\n              | Année : %d  -  Nombre d'accidents :%d |\n" , tab[indice].year, tab[indice].totalAccidents);
+void displayLine(){
+    for(int j = 0; j < MAX_LINE_SIZE_YEAR_DATA; j++){
+        printf("─");
+    }
+    printf("\n");
+}
+
+void displayStat(YearStats* tab, int indice){
+    int total = tab[indice].killed + tab[indice].seriouslyInjured 
+                + tab[indice].slightlyInjured + tab[indice].uninjured;
+    if(total == 0){ 
+        printf("\n Aucune donnée disponible pour cette année.\n"); 
+        return;
+    }
     
-    printf("\n Nombre de morts : %-13d              🕊 |", tab[indice].killed);
+    printf("\nACCIDENTS ROUTIERS • %d\n%d accidents recensés\n" , tab[indice].year, tab[indice].totalAccidents);
+
+    displayLine();
+    printf("  Catégorie              Nombre    Répartition\n");
+    displayLine();
+    
+    printf("  🕊  %-16s   %7d    ", "Morts", tab[indice].killed);
     progressBar(((((float)tab[indice].killed) / total) * 100));
     
-    printf("\n Nombre de blessés graves : %-17d 🏥|", tab[indice].seriouslyInjured);
+    printf("\n  🏥 %-16s    %7d    ", "Blessés graves", tab[indice].seriouslyInjured);
     progressBar(((((float)tab[indice].seriouslyInjured) / total) * 100));
     
-    printf("\n Nombre de blessés légers : %-15d   🤕|", tab[indice].slightlyInjured);
+    printf("\n  🤕 %-16s     %7d    ", "Blessés légers", tab[indice].slightlyInjured);
     progressBar(((((float)tab[indice].slightlyInjured) / total) * 100));
     
-    printf("\n Nombre de personnes indemnes : %d         😇|", tab[indice].uninjured);
+    printf("\n  😇 %-16s   %7d    ", "Indemnes", tab[indice].uninjured);
     progressBar(((((float)tab[indice].uninjured) / total) * 100));
-    
     printf("\n");
+    displayLine();
+    printf("  Total                 %7d\n", total);
 }
