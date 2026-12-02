@@ -80,10 +80,12 @@ YearStats* FillYearStats(char* filename){
 }
 
 void progressBar(float size){
-    for(int i = 0; i < (int)size; i++){
-        printf("█");
+    int filled = (int)((size/100) * BAR_LENGTH + 0.5f);
+    if(filled > BAR_LENGTH) filled = BAR_LENGTH;
+    for(int i = 0; i < filled; i++){
+            printf("█");
     }
-    for(int i = 0; i < BAR_WIDTH - (int)size; i++){
+    for(int i = 0; i < BAR_LENGTH - filled; i++){
         printf(" ");
     }
     printf(" %4.1f %% ", size);
