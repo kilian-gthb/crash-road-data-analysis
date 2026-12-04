@@ -5,6 +5,7 @@
 #include "AGE_DATA.h"
 #include "CRASH_DATA.h"
 #include "mode.h"
+#include "display.h"
 
 
 int main(int argc, char** argv){
