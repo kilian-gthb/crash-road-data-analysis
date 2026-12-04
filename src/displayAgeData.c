@@ -1,63 +1,58 @@
 #include <stdio.h>
 
-#include "AGE_DATA.h"
+#include "AGE_DATA.h"  
+#include "display.h"  
 
 void displayLineSingle(float percentage, Filter filter, int* i, int nbVictims){
     if(percentage < 0.0 || percentage > 100.0) return;
     
-    int halves = (int)((percentage / 100.0f) * (HASHTAG_MAX * 2));
-    if(nbVictims > 0 && halves == 0) halves = 1;
-
-    int fullBlocks = halves / 2;
-    int halfBlock  = halves % 2;
+    int bars = (int)((percentage / (filter.step * 4.5f)) * (HASHTAG_MAX * 2));
+    if(bars  > (HASHTAG_MAX * 2)) bars = HASHTAG_MAX * 2;
+    if(nbVictims > 0 && bars == 0) bars = 1;
 
     printf("%3d - %3d (%6d - %5.2f%%)|   ", *i, *i + filter.step - 1, nbVictims, percentage);
-    for(int j = 0; j < fullBlocks; j++){
+    
+    if(filter.showMen) printf(BLUE);
+    else if(filter.showWomen) printf(MAGENTA);
+
+    for(int j = 0; j < bars; j++){
         printf("█");
     }
-    if(halfBlock){
-        printf("▌");
-    }
-    printf("\n");
+    
+    printf(RESET"\n");
     *i += filter.step;
 }
 
 void displayLineBoth(float pctM, float pctW, Filter filter, int* i, int nbVictimsM, int nbVictimsW){
     if(pctM < 0.0 || pctM > 100.0 || pctW < 0.0 || pctW > 100.0) return;
 
-    // halves bars for men
-    int halvesM = (int)((pctM / 100.0f) * (HASHTAG_MAX * 2));
-    if(nbVictimsM > 0 && halvesM == 0) halvesM = 1;
-    int fullM = halvesM / 2;
-    int halfM = halvesM % 2;
+    // bars for men
+    int barsM = (int)((pctM / (filter.step * 2.5f)) * HASHTAG_MAX);
+    if(barsM > HASHTAG_MAX) barsM = HASHTAG_MAX;
+    if(nbVictimsM > 0 && barsM == 0) barsM = 1;
 
-    // halves bars for women
-    int halvesW = (int)((pctW / 100.0f) * (HASHTAG_MAX * 2));
-    if(nbVictimsW > 0 && halvesW == 0) halvesW = 1;
-    int fullW = halvesW / 2;
-    int halfW = halvesW % 2;
+    // bars for women
+    int barsW = (int)((pctW / (filter.step * 2.5f)) * HASHTAG_MAX);
+    if(barsW > HASHTAG_MAX) barsW = HASHTAG_MAX;
+    if(nbVictimsW > 0 && barsW == 0) barsW = 1;
 
     // Men Age pyramid
-    for(int j = 0; j < HASHTAG_MAX - fullM - halfM; j++){
+    for(int j = 0; j < HASHTAG_MAX - barsM; j++){
         printf(" ");
     }
-    if(halfM){
-        printf("▐");
-    }
-    for(int k = 0; k < fullM; k++){
+    printf(BLUE);
+    for(int k = 0; k < barsM; k++){
         printf("█");
     }
 
-    printf(" |(%6d - %5.2f%%) %3d - %3d (%6d - %5.2f%%)| ", nbVictimsM, pctM, *i, *i + filter.step - 1, nbVictimsW, pctW);
+    printf(RESET" |(%6d - %5.2f%%) %3d - %3d (%6d - %5.2f%%)| "MAGENTA, nbVictimsM, pctM, *i, *i + filter.step - 1, nbVictimsW, pctW);
 
     // Women Age pyramid
-    for(int j = 0; j < fullW; j++){
+    for(int j = 0; j < barsW; j++){
         printf("█");
     }
-    if(halfW){
-        printf("▌");
-    }
-    printf("\n");
+    
+    printf(RESET"\n");
     *i += filter.step;
 }
 
@@ -95,8 +90,8 @@ void displayAgePyramid(AgeNode* head, Filter filter){
         }
        
 
-        float percentageMen = ( (float)sumMen / bigTotal ) * 100;
-        float percentageWomen = ( (float)sumWomen / bigTotal ) * 100;
+        float percentageMen = ( (float)sumMen / bigTotal ) * 100.0f;
+        float percentageWomen = ( (float)sumWomen / bigTotal ) * 100.0f;
 
         if(both){
             displayLineBoth(percentageMen, percentageWomen, filter, &step, sumMen, sumWomen);

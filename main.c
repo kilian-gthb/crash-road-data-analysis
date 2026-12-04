@@ -5,10 +5,11 @@
 #include "AGE_DATA.h"
 #include "CRASH_DATA.h"
 #include "mode.h"
-#include "display.h"
 
 
 int main(int argc, char** argv){
+
+    // TO DO : adjust size of the terminal
 
     if(argc != 3) {
         printf(" Usage : ./CrashTech <YEAR_DATA|AGE_DATA|CRASH_DATA> <fichier.csv>\n");  

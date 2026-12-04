@@ -13,7 +13,7 @@ Victim* CreateVictim(int age, Gender gender, Severity severity, User_type user_t
     new->age = age;
     new->gender = gender;
     new->severity = severity;
-    new->user_type = user_type;
+    new->user_type = user_type; 
     new->next = NULL;
 
     return new;
