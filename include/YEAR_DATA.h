@@ -19,7 +19,8 @@ typedef struct{
 int selectYear();
 void YEARDATAmenu(YearStats* stats);
 YearStats* FillYearStats(char* filename);
-void progressBar(float size);
+
+void progressBar(float size, int total);
 void displayLine();
 void displayStat(YearStats* stats, int index);
 

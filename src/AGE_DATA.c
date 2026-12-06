@@ -28,7 +28,7 @@ void mergeAgeStats(AgeNode* dest, AgeNode* src){
     dest->women.nbDrivers     += src->women.nbDrivers;
 }
 
-void insertAgeNode(AgeNode* head, AgeNode* newNode){
+void insertOrMergeAgeNode(AgeNode* head, AgeNode* newNode){
     if (head == NULL || newNode == NULL) return;
 
     // Always update the global totals stored in the first node (age == -1)
@@ -126,7 +126,7 @@ AgeNode* fillAgeData(char* filename){
         }
 
         // Insert into the sorted linked list
-        insertAgeNode(head, newNode);
+        insertOrMergeAgeNode(head, newNode);
     }
 
     fclose(f);

@@ -25,11 +25,11 @@ void displaySeverity(Severity severity) {
 void displayPurpose(Purpose p){
     switch (p){
     case HOMETOWORK: printf("Domicile - travail"); break;
-    case HOMETOSCHOOL: printf("Domicile - ecole"); break;
+    case HOMETOSCHOOL: printf("Domicile - école"); break;
     case SHOPPING: printf("Courses"); break;
-    case BUISNESSTRAVEL: printf("Deplacement professionnel"); break;
+    case BUISNESSTRAVEL: printf("Déplacement professionnel"); break;
     case LEISURE: printf("Loisirs"); break;
-    default: printf("Inconnu / Non renseigne"); break;
+    default: printf("Inconnu / Non renseigné"); break;
     }
 }
 

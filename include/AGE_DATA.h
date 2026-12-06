@@ -26,7 +26,7 @@ typedef struct{
 } Filter;
 
 AgeNode* InitAgeNode(int age);
-void insertAgeNode(AgeNode* head, AgeNode* newNode);
+void insertOrMergeAgeNode(AgeNode* head, AgeNode* newNode);
 AgeNode* fillAgeData(char* filename);
 int getGenderCount(Person p, Filter filter);
 int getFilteredCount(AgeNode* node, Filter filter);
@@ -34,6 +34,8 @@ void freeAgeList(AgeNode* head);
 void AGEDATAmenu(AgeNode* head);
 int selectStep();
 int selectFilter();
+
 void displayAgePyramid(AgeNode* head, Filter filter);
+void displayFilterChoice(Filter filter);
 
 #endif

@@ -96,10 +96,6 @@ Crash* findOrInsertCrash(Crash* root, Purpose purpose, Victim* victim, long cras
     return root;
 }
 
-long concatenateID(int year, int collision_id){ // Create crash id
-    return ((long)year * COLLISION_ID_FACTOR) + collision_id;
-}
-
 Crash* fillCrashData(char* filename){
     if(filename == NULL) return NULL;
 

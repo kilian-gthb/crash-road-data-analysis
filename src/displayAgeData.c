@@ -88,7 +88,6 @@ void displayAgePyramid(AgeNode* head, Filter filter){
             if(filter.showWomen) sumWomen += getGenderCount(current->women, filter);
             current = current->next;
         }
-       
 
         float percentageMen = ( (float)sumMen / bigTotal ) * 100.0f;
         float percentageWomen = ( (float)sumWomen / bigTotal ) * 100.0f;
@@ -98,6 +97,16 @@ void displayAgePyramid(AgeNode* head, Filter filter){
         } else {
             displayLineSingle(percentageMen + percentageWomen, filter, &step, sumMen + sumWomen);
         }
-       
     }
+}
+
+void displayFilterChoice(Filter filter){
+    printf("\n Modifier les filtres :\n");
+    printf("  1. Hommes       [%s]\n", filter.showMen ? "ON" : "OFF");
+    printf("  2. Femmes       [%s]\n", filter.showWomen ? "ON" : "OFF");
+    printf("  3. Conducteurs  [%s]\n", filter.showDrivers ? "ON" : "OFF");
+    printf("  4. Passagers    [%s]\n", filter.showPassengers ? "ON" : "OFF");
+    printf("  5. Piétons      [%s]\n", filter.showPedestrians ? "ON" : "OFF");
+    printf("  6. Changer le pas (actuel : %d)\n", filter.step);
+    printf("  0. Quitter\n");
 }

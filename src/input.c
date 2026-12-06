@@ -4,6 +4,7 @@
 #include "YEAR_DATA.h"
 #include "constant.h"
 #include "mode.h"
+#include "utils.h"
 
 Mode getMode(char* mode){
     if(mode == NULL) return INVALIDE_MODE;
@@ -167,5 +168,5 @@ long selectCrashID(){
 
     if(collisionID == 0) return 0;
 
-    return ((long)year * COLLISION_ID_FACTOR) + collisionID;
+    return concatenateID(year, collisionID);
 }
