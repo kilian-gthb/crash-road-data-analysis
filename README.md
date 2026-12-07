@@ -32,21 +32,22 @@ crash-road-data-analysis/
 │   ├── AGE_DATA.h          # Structures et fonctions de la pyramide des âges
 │   ├── CRASH_DATA.h        # Structures Crash, Vehicle, Victim et AVL
 │   ├── YEAR_DATA.h         # Structure YearStats et statistiques annuelles
-│   ├── constant.h          # Constantes globales et codes métiers BAAC
-│   ├── display.h           # Gestion terminal, header centré et chargement
+│   ├── constant.h          # Constantes et énumérations globales
+│   ├── display.h           # Couleurs, header centré
 │   ├── mode.h              # Énumération des modes d'exécution
-│   └── utils.h             # Fonctions utilitaires (calcul d'âge)
+│   └── utils.h             # Fonctions utilitaires
 ├── src/
 │   ├── AGE_DATA.c          # Parsing CSV et gestion de la liste chaînée
 │   ├── AVL.c               # Équilibrage (rotations simples/doubles) et libération
 │   ├── CRASH_DATA.c        # Construction de l'AVL et insertion véhicules/victimes
-│   ├── YEAR_DATA.c         # Agrégation des statistiques annuelles
-│   ├── display.c           # Affichage terminal adaptatif et barre de progression
-│   ├── displayAgeData.c    # Rendu ASCII de la pyramide des âges
+│   ├── YEAR_DATA.c         # Statistiques annuelles
+│   ├── display.c           # Affichage de bannière
+│   ├── displayYearData.c   # Affichage détaillé des accidents par années
+│   ├── displayAgeData.c    # Affichage de la pyramide des âges
 │   ├── displayCrashData.c  # Affichage détaillé d'un accident
 │   ├── input.c             # Lecture sécurisée des entrées utilisateur
-│   ├── menu.c              # Boucles de navigation interactives
-│   └── utils.c             # Implémentation des utilitaires
+│   ├── menu.c              # Boucles de menus
+│   └── utils.c             # Fonctions utilitaires
 ├── main.c                  # Point d'entrée et routage des modes
 ├── Makefile                # Automatisation de la compilation
 ├── data.csv                # Fichier de donneés traité

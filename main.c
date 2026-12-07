@@ -18,7 +18,6 @@ int main(int argc, char** argv){
     }
 
     Mode mode = getMode(argv[1]);
-
     displayHeader();
     
     switch(mode){

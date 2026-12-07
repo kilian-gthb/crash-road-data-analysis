@@ -16,7 +16,7 @@ void YEARDATAmenu(YearStats* stats){
             break;
         }
 
-        printf(" Année choisie : %d\n", choice);
+        displayHeader();
         displayStat(stats, choice - FIRST_YEAR);
     }
     
@@ -76,6 +76,7 @@ void CRASHDATAmenu(Crash* root){
             break;
         }
         Crash* found = searchCrash(root, crashID);
+        displayHeader();
         displayCrash(found);
     }
 }
