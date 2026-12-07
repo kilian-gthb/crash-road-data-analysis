@@ -35,9 +35,9 @@ void displayPurpose(Purpose p){
 
 void displayUser_type(User_type user_type) {
     switch (user_type) {
-        case DRIVER:  printf("Conducteur 👨‍✈️"); break;
+        case DRIVER:  printf("Conducteur 🚗"); break;
         case PASSENGER:  printf("Passager 💺"); break;
-        case PEDESTRIAN:  printf("Piéton 🚶‍♂️"); break;
+        case PEDESTRIAN:  printf("Piéton 🚶"); break;
         default: printf("Inconnu"); break;
     }
 }
