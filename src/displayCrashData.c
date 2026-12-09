@@ -6,16 +6,16 @@
 
 void displayGender(Gender gender) {
     switch (gender) {
-        case 1:  printf("🔵"); break;
-        case 2:  printf("🟣"); break;
+        case 1:  printf("Homme 🔵"); break;
+        case 2:  printf("Femme 🟣"); break;
         default: printf(RED "Inconnu" RESET); break;
     }
 }
 
 void displaySeverity(Severity severity) {
     switch (severity) {
-        case 1:  printf("%17s","Indemne 👍"); break;
-        case 2:  printf("%17s","Tué ☠️"); break;
+        case 1:  printf("%17s","Indemne 😇"); break;
+        case 2:  printf("%17s","Tué 🕊"); break;
         case 3:  printf("%17s","Blessé grave 🤕"); break;
         case 4:  printf("%17s","Blessé léger 🩹"); break;
         default: printf("%17s","Inconnu"); break;
@@ -57,7 +57,7 @@ void displayCrash(Crash* crash){
         printf("\n");
         Victim* currentVictim = currentVehicle->head_victim;
         while (currentVictim != NULL) {
-            printf("    - Âge : %d | Sexe : ", currentVictim->age);
+            printf("    - Âge : %3d | Sexe : ", currentVictim->age);
             displayGender(currentVictim->gender);
             printf(" | Gravité : ");
             displaySeverity(currentVictim->severity);

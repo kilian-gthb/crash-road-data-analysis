@@ -35,16 +35,16 @@ void displayStat(YearStats* tab, int indice){
     printf("  Catégorie              Nombre    Répartition                          Pourcentage\n");
     displayLine();
     
-    printf("  🕊  %-16s   %7d    ", "Morts", tab[indice].killed);
+    printf("  🕊  %-16s   %7d    ", "Mort(s)", tab[indice].killed);
     progressBar((float)tab[indice].killed, total);
     
-    printf("\n  🏥 %-16s    %7d    ", "Blessés graves", tab[indice].seriouslyInjured);
+    printf("\n  🤕 %-16s    %7d    ", "Blessé(s) grave(s)", tab[indice].seriouslyInjured);
     progressBar((float)tab[indice].seriouslyInjured, total);
     
-    printf("\n  🤕 %-16s     %7d    ", "Blessés légers", tab[indice].slightlyInjured);
+    printf("\n  🩹 %-16s     %7d    ", "Blessé(s) léger(s)", tab[indice].slightlyInjured);
     progressBar((float)tab[indice].slightlyInjured, total);
     
-    printf("\n  😇 %-16s   %7d    ", "Indemnes", tab[indice].uninjured);
+    printf("\n  😇 %-16s   %7d    ", "Indemne(s)", tab[indice].uninjured);
     progressBar((float)tab[indice].uninjured, total);
 
     printf("\n");
