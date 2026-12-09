@@ -105,7 +105,7 @@ AgeNode* fillAgeData(char* filename){
         // Validate extracted fields (skip missing/unknown values)
         if(col <= COL_BIRTH_YEAR || fields[COL_BIRTH_YEAR] <= 0) continue;
         if(fields[COL_GENDER] != MEN && fields[COL_GENDER] != WOMEN) continue;
-        if(fields[COL_USER_TYPE] < 1 || fields[COL_USER_TYPE] > 3) continue;
+        if(fields[COL_USER_TYPE] < DRIVER || fields[COL_USER_TYPE] > PEDESTRIAN) continue;
 
         int age = CalculateAge(fields[COL_YEAR], fields[COL_BIRTH_YEAR]);
         if(age < 0 || age > 200) continue;
@@ -120,7 +120,7 @@ AgeNode* fillAgeData(char* filename){
 
         // Fill the right counter according to gender and user_type
         Person* target = NULL;
-        if(fields[COL_GENDER] == 1) target = &newNode->men;
+        if(fields[COL_GENDER] == MEN) target = &newNode->men;
         else target = &newNode->women;
 
         switch(fields[COL_USER_TYPE]){

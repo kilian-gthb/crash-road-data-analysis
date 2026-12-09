@@ -8,10 +8,10 @@
 typedef struct{
     int year;
     int totalAccidents;
-    Severity uninjured;
-    Severity killed;
-    Severity seriouslyInjured;
-    Severity slightlyInjured;
+    int uninjured;
+    int killed;
+    int seriouslyInjured;
+    int slightlyInjured;
 } YearStats;
 
 int selectYear();
