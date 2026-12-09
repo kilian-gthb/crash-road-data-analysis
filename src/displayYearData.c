@@ -24,7 +24,7 @@ void displayLine(){
 
 void displayStat(YearStats* tab, int indice){
     int total = tab[indice].killed + tab[indice].seriouslyInjured + tab[indice].slightlyInjured + tab[indice].uninjured;
-    if(total == 0){ 
+    if(total <= 0){ 
         printf("\n Aucune donnée disponible pour cette année.\n"); 
         return;
     }

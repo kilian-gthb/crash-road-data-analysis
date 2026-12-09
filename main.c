@@ -10,24 +10,24 @@
 
 int main(int argc, char** argv){
 
-    // TO DO : adjust size of the terminal
-
     if(argc != 3) {
-        printf(" Usage : ./CrashTech <YEAR_DATA|AGE_DATA|CRASH_DATA> <fichier.csv>\n");  
+        printf(" Usage : ./CrashTech <YEAR_DATA|AGE_DATA|CRASH_DATA> data.csv\n");  
         return 1;
     }
 
     Mode mode = getMode(argv[1]);
+    if(mode == INVALIDE_MODE){
+        printf(" Mode invalide.\n");
+        return 1;
+    }
+
     displayHeader();
     
     switch(mode){
         
         case YEAR_DATA: {
             YearStats* stats = FillYearStats(argv[2]);
-            if(stats == NULL){
-                fprintf(stderr, " Échec du chargement des données.\n");
-                return 1;
-            }
+            if(stats == NULL) return 1;
 
             YEARDATAmenu(stats);
             free(stats);
@@ -36,10 +36,7 @@ int main(int argc, char** argv){
         
         case AGE_DATA: {
             AgeNode* head = fillAgeData(argv[2]);
-            if(head == NULL){
-                fprintf(stderr, " Échec du chargement des données.\n");
-                return 1;
-            }
+            if(head == NULL) return 1;
 
             AGEDATAmenu(head);
             freeAgeList(head);
@@ -49,21 +46,15 @@ int main(int argc, char** argv){
 
         case CRASH_DATA: {
             Crash* root = fillCrashData(argv[2]);
-            if(root == NULL){
-                fprintf(stderr, " Échec du chargement des données.\n");
-                return 1;
-            }
+            if(root == NULL) return 1;
 
             CRASHDATAmenu(root);
             freeCrashAVL(root);
             break;
         }
 
-        default: {
-            printf(" Mode invalide\n");
+        default:
             return 1;
-        }
     }
-
     return 0;
 }

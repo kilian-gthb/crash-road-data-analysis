@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 
 #include "YEAR_DATA.h"
 #include "constant.h"
@@ -22,7 +23,10 @@ YearStats* FillYearStats(char* filename){
     if(filename == NULL) return NULL;
 
     FILE* f = fopen(filename, "r");
-    if(f == NULL){ perror(filename); return NULL; }
+    if(f == NULL){
+        fprintf(stderr, " Erreur d'ouverture du fichier '%s' : %s\n", filename, strerror(errno));
+        return NULL;
+    }
 
     YearStats* stats = InitializeYearStats();
     if(stats == NULL){

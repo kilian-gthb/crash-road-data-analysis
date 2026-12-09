@@ -3,7 +3,7 @@
 #include "display.h"
 
 void CLEAR_SCREEN(){
-    printf("\e[1;1H\e[2J");
+    printf("\033[2J\033[H");
 }
 
 void displayHeader(){

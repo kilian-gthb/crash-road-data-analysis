@@ -1,6 +1,8 @@
 #ifndef CONSTANT_H
 #define CONSTANT_H
 
+#define FIRST_YEAR 2005
+#define LAST_YEAR 2024
 #define MAX_LINE_SIZE 2048
 #define MAX_LINE_SIZE_YEAR_DATA 89
 #define BAR_LENGTH 40

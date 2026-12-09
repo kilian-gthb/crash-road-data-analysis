@@ -37,7 +37,6 @@ typedef enum{
 Crash* balanceAVL(Crash* root);
 Crash* searchCrash(Crash* root, long crashID);
 Crash* fillCrashData(char* filename);
-long concatenateID(int year, int collision_id);
 long selectCrashID();
 void displayCrash(Crash* crash);
 void CRASHDATAmenu(Crash* root);

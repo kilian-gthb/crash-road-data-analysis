@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 
 #include "AGE_DATA.h"
 #include "constant.h"
@@ -65,7 +66,10 @@ AgeNode* fillAgeData(char* filename){
     if(filename == NULL) return NULL;
 
     FILE* f = fopen(filename, "r");
-    if(f == NULL){ perror(filename);  return NULL; }
+    if(f == NULL){
+        fprintf(stderr, " Erreur d'ouverture du fichier '%s' : %s\n", filename, strerror(errno));
+        return NULL;
+    }
 
     // Create the first node (age == -1)
     AgeNode* head = InitAgeNode(-1);

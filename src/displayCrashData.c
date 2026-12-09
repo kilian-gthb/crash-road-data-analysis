@@ -6,39 +6,39 @@
 
 void displayGender(Gender gender) {
     switch (gender) {
-        case 1:  printf("Homme 🔵"); break;
-        case 2:  printf("Femme 🟣"); break;
-        default: printf(RED "Inconnu" RESET); break;
+        case MEN:   printf("Homme 🔵"); break;
+        case WOMEN: printf("Femme 🟣"); break;
+        default:    printf(RED "Inconnu" RESET); break;
     }
 }
 
 void displaySeverity(Severity severity) {
     switch (severity) {
-        case 1:  printf("%17s","Indemne 😇"); break;
-        case 2:  printf("%17s","Tué 🕊"); break;
-        case 3:  printf("%17s","Blessé grave 🤕"); break;
-        case 4:  printf("%17s","Blessé léger 🩹"); break;
-        default: printf("%17s","Inconnu"); break;
+        case UNINJURED:         printf("%17s","Indemne 😇"); break;
+        case KILLED:            printf("%17s","Tué 🕊"); break;
+        case SERIOUSLYINJURED:  printf("%17s","Blessé grave 🤕"); break;
+        case SLIGHTLYINJURED:   printf("%17s","Blessé léger 🩹"); break;
+        default:                printf("%17s","Inconnu"); break;
     }
 }
 
 void displayPurpose(Purpose p){
     switch (p){
-    case HOMETOWORK: printf("Domicile - travail"); break;
-    case HOMETOSCHOOL: printf("Domicile - école"); break;
-    case SHOPPING: printf("Courses"); break;
-    case BUISNESSTRAVEL: printf("Déplacement professionnel"); break;
-    case LEISURE: printf("Loisirs"); break;
-    default: printf("Inconnu / Non renseigné"); break;
+    case HOMETOWORK:        printf("Domicile - travail"); break;
+    case HOMETOSCHOOL:      printf("Domicile - école"); break;
+    case SHOPPING:          printf("Courses"); break;
+    case BUISNESSTRAVEL:    printf("Déplacement professionnel"); break;
+    case LEISURE:           printf("Loisirs"); break;
+    default:                printf("Inconnu / Non renseigné"); break;
     }
 }
 
 void displayUser_type(User_type user_type) {
     switch (user_type) {
-        case DRIVER:  printf("Conducteur 🚗"); break;
-        case PASSENGER:  printf("Passager 💺"); break;
-        case PEDESTRIAN:  printf("Piéton 🚶"); break;
-        default: printf("Inconnu"); break;
+        case DRIVER:        printf("Conducteur 🚗"); break;
+        case PASSENGER:     printf("Passager 💺"); break;
+        case PEDESTRIAN:    printf("Piéton 🚶"); break;
+        default:            printf("Inconnu"); break;
     }
 }
 

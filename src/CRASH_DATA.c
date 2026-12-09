@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <errno.h>
 
 #include "CRASH_DATA.h"
 #include "constant.h"
@@ -58,32 +59,46 @@ int addVehicleOrVictim(Crash* crash, int vehicleID, Purpose purpose, Victim* vic
 
     // Otherwise, we create a new vehicule and insert it at the start of the list
     Vehicle* newVehicle = CreateVehicle(purpose, vehicleID, victim);
-    if(newVehicle == NULL) return 0;
+    if(newVehicle == NULL){
+        free(victim);
+        return 0;
+    }
 
     newVehicle->next = crash->head_vehicle;
     crash->head_vehicle = newVehicle;
     return 1;
 }
 
-Crash* findOrInsertCrash(Crash* root, Purpose purpose, Victim* victim, long crashID, int vehicleID, int* h){
+Crash* findOrInsertCrash(Crash* root, Purpose purpose, Victim* victim, long crashID, int vehicleID, int* h, int* error){
     // Crash doesn't exist yet
     if(root == NULL){
         Vehicle* vehicle = CreateVehicle(purpose, vehicleID, victim);
-        if(vehicle == NULL){ *h = 0; return NULL;}
+        if(vehicle == NULL){ 
+            free(victim);
+            *h = 0;
+            *error = 1;
+            return NULL;
+        }
         Crash* newCrash = CreateCrash(crashID, vehicle);
-        if(newCrash == NULL){ free(vehicle); *h = 0; return NULL;} 
+        if(newCrash == NULL){ 
+            free(vehicle);
+            free(victim);
+            *h = 0;
+            *error = 1;
+            return NULL;
+        } 
         *h = 1;
         return newCrash;
     }
-    if(crashID > root->id) root->rc = findOrInsertCrash(root->rc, purpose, victim, crashID, vehicleID, h);
+    if(crashID > root->id) root->rc = findOrInsertCrash(root->rc, purpose, victim, crashID, vehicleID, h, error);
     else if(crashID < root->id){
-        root->lc = findOrInsertCrash(root->lc, purpose, victim, crashID, vehicleID, h);
+        root->lc = findOrInsertCrash(root->lc, purpose, victim, crashID, vehicleID, h, error);
         *h = -*h;
     }
     else{
         // Crash already exist
         *h = 0;
-        addVehicleOrVictim(root, vehicleID, purpose, victim);
+        if(addVehicleOrVictim(root, vehicleID, purpose, victim) == 0) *error = 1;
         return root;
     }
 
@@ -100,7 +115,10 @@ Crash* fillCrashData(char* filename){
     if(filename == NULL) return NULL;
 
     FILE* file = fopen(filename, "r");
-    if(file == NULL){ perror(filename); return NULL; }
+    if(file == NULL){
+        fprintf(stderr, " Erreur d'ouverture du fichier '%s' : %s\n", filename, strerror(errno)); 
+        return NULL; 
+    }
 
     Crash* root = NULL;
     char line[MAX_LINE_SIZE];
@@ -111,6 +129,7 @@ Crash* fillCrashData(char* filename){
 
     Victim* victim = NULL;
     int h = 0;
+    int error = 0;
 
     while(fgets(line, sizeof(line), file) != NULL){
         int fields[NB_COLS] = {0};
@@ -128,20 +147,28 @@ Crash* fillCrashData(char* filename){
         }
 
         if(col < NB_COLS) continue;
+        if(fields[COL_YEAR] < FIRST_YEAR || fields[COL_YEAR] > LAST_YEAR) continue;
+        if(fields[COL_BIRTH_YEAR] <= 0) continue;
 
         int age = CalculateAge(fields[COL_YEAR], fields[COL_BIRTH_YEAR]);
         if(age < 0 || age > 200) continue;
 
         victim = CreateVictim(age, fields[COL_GENDER], fields[COL_SEVERITY], fields[COL_USER_TYPE]);
         if(victim == NULL){
-            fprintf(stderr, "Erreur d'allocation mémoire (Victim).\n");
+            fprintf(stderr, " Erreur d'allocation mémoire (Victim).\n");
             freeCrashAVL(root);
             fclose(file);
             return NULL;
         }
         
         long crashID = concatenateID(fields[COL_YEAR], fields[COL_COLLISION_ID]);
-        root = findOrInsertCrash(root, fields[COL_PURPOSE], victim, crashID, fields[COL_VEHICLE_ID], &h);
+        root = findOrInsertCrash(root, fields[COL_PURPOSE], victim, crashID, fields[COL_VEHICLE_ID], &h, &error);
+        if(error){
+            fprintf(stderr, " Erreur d'allocation mémoire lors de l'insertion.\n");
+            freeCrashAVL(root);
+            fclose(file);
+            return NULL;
+        }
     }
 
     fclose(file);
