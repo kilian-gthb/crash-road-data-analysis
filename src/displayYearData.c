@@ -32,22 +32,22 @@ void displayStat(YearStats* tab, int indice){
     printf("\n ACCIDENTS ROUTIERS • %d\n %d accidents recensés\n" , tab[indice].year, tab[indice].totalAccidents);
     
     displayLine();
-    printf("  Catégorie              Nombre    Répartition                          Pourcentage\n");
+    printf("  Catégorie%18sNombre%4sRépartition%26sPourcentage\n","","","");
     displayLine();
     
-    printf("  🕊  %-16s   %7d    ", "Mort(s)", tab[indice].killed);
+    printf("  🕊  %-20s   %7d    ", "Mort(s)", tab[indice].killed);
     progressBar((float)tab[indice].killed, total);
     
-    printf("\n  🤕 %-16s    %7d    ", "Blessé(s) grave(s)", tab[indice].seriouslyInjured);
+    printf("\n  🤕 %-20s    %7d    ", "Blessé(s) grave(s)", tab[indice].seriouslyInjured);
     progressBar((float)tab[indice].seriouslyInjured, total);
     
-    printf("\n  🩹 %-16s     %7d    ", "Blessé(s) léger(s)", tab[indice].slightlyInjured);
+    printf("\n  🩹 %-20s     %7d    ", "Blessé(s) léger(s)", tab[indice].slightlyInjured);
     progressBar((float)tab[indice].slightlyInjured, total);
     
-    printf("\n  😇 %-16s   %7d    ", "Indemne(s)", tab[indice].uninjured);
+    printf("\n  😇 %-20s   %7d    ", "Indemne(s)", tab[indice].uninjured);
     progressBar((float)tab[indice].uninjured, total);
 
     printf("\n");
     displayLine();
-    printf("  Total                 %7d\n", total);
+    printf("  Total                     %7d\n", total);
 }
