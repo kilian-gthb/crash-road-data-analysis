@@ -48,7 +48,8 @@ int main(int argc, char** argv){
             Crash* root = fillCrashData(argv[2]);
             if(root == NULL) return 1;
 
-            CRASHDATAmenu(root);
+            int year = selectYear();
+            CRASHDATAmenu(root,year);
             freeCrashAVL(root);
             break;
         }

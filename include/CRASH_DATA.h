@@ -38,8 +38,9 @@ Crash* balanceAVL(Crash* root);
 Crash* searchCrash(Crash* root, long crashID);
 Crash* fillCrashData(char* filename);
 long selectCrashID();
+void searchCrashMaxID(Crash* root, int year, int* MaxCollisonIDPerYear);
 void displayCrash(Crash* crash);
-void CRASHDATAmenu(Crash* root);
+void CRASHDATAmenu(Crash* root, int year);
 void freeCrashAVL(Crash* root);
 
 #endif
