@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "YEAR_DATA.h"
 #include "constant.h"
 #include "mode.h"
 #include "utils.h"

@@ -1,35 +1,34 @@
 #include <stdio.h>
 
 #include "CRASH_DATA.h"
-#include "constant.h"
-#include "display.h"  
+#include "constant.h" 
 
 void displayGender(Gender gender) {
     switch (gender) {
-        case MEN:   printf("Homme 🔵"); break;
-        case WOMEN: printf("Femme 🟣"); break;
-        default:    printf("%8s","Inconnu"); break;
+        case MEN:   printf("Homme  🔵"); break;
+        case WOMEN: printf("Femme  🟣"); break;
+        default:    printf("%-9s","Inconnu"); break;
     }
 }
 
 void displaySeverity(Severity severity) {
     switch (severity) {
-        case UNINJURED:         printf("%17s","Indemne 😇"); break;
-        case KILLED:            printf("%19s","Tué 🕊 "); break;
-        case SERIOUSLYINJURED:  printf("%17s","Blessé grave 🤕"); break;
-        case SLIGHTLYINJURED:   printf("%17s","Blessé léger 🩹"); break;
-        default:                printf("%15s","Inconnu"); break;
+        case UNINJURED:         printf("%-17s","Indemne 😇"); break;
+        case KILLED:            printf("%-19s","Tué 🕊 "); break;
+        case SERIOUSLYINJURED:  printf("%-17s","Blessé grave 🤕"); break;
+        case SLIGHTLYINJURED:   printf("%-17s","Blessé léger 🩹"); break;
+        default:                printf("%-15s","Inconnu"); break;
     }
 }
 
 void displayPurpose(Purpose p){
     switch (p){
-    case HOMETOWORK:        printf("Domicile - travail"); break;
-    case HOMETOSCHOOL:      printf("Domicile - école"); break;
-    case SHOPPING:          printf("Courses"); break;
-    case BUISNESSTRAVEL:    printf("Déplacement professionnel"); break;
-    case LEISURE:           printf("Loisirs"); break;
-    default:                printf("Inconnu / Non renseigné"); break;
+        case HOMETOWORK:        printf("Domicile - travail"); break;
+        case HOMETOSCHOOL:      printf("Domicile - école"); break;
+        case SHOPPING:          printf("Courses"); break;
+        case BUISNESSTRAVEL:    printf("Déplacement professionnel"); break;
+        case LEISURE:           printf("Loisirs"); break;
+        default:                printf("Inconnu / Non renseigné"); break;
     }
 }
 
