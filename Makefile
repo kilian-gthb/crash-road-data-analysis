@@ -2,9 +2,10 @@ CC = gcc
 CFLAGS = -Wall -Wextra -Werror -I./include -g
 
 TARGET = CrashTech
+BUILD_DIR = build
 
 SRCS = main.c $(wildcard src/*.c)
-OBJS = $(SRCS:.c=.o)
+OBJS = $(SRCS:%.c=$(BUILD_DIR)/%.o)
 DEPS = $(wildcard include/*.h)
 
 all: $(TARGET)
@@ -12,11 +13,13 @@ all: $(TARGET)
 $(TARGET): $(OBJS)
 	$(CC) $(OBJS) -o $(TARGET)
 
-%.o: %.c $(DEPS)
+$(BUILD_DIR)/%.o: %.c $(DEPS)
+	@mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS)
+	rm -rf $(BUILD_DIR)
+	rm -f *.o src/*.o
 
 fclean: clean
 	rm -f $(TARGET)
