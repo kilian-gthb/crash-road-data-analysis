@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include "CRASH_DATA.h"
+#include "utils.h"
 
 Crash* LeftRotation(Crash* root){
     if(root == NULL || root->rc == NULL) return NULL;
@@ -76,6 +77,24 @@ Crash* searchCrash(Crash* root, long crashID){
     if (crashID == root->id) return root;
     if (crashID < root->id) return searchCrash(root->lc, crashID);
     return searchCrash(root->rc, crashID);
+}
+
+int getMaxCollisionIDForYear(Crash* root, int year){
+    long minID = concatenateID(year,0);
+    long maxLimit = concatenateID(year + 1, 0);
+    int maxCollisionID = 0;
+
+    Crash* cur = root;
+    while(cur != NULL){
+        if(cur->id < maxLimit){
+            if(cur->id > minID){
+                maxCollisionID = (int)(cur->id - minID);
+            }
+            cur = cur->rc;
+        }
+        else cur = cur->lc;
+    }
+    return maxCollisionID;
 }
 
 void freeVictims(Victim* head){

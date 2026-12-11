@@ -37,7 +37,8 @@ typedef enum{
 Crash* balanceAVL(Crash* root);
 Crash* searchCrash(Crash* root, long crashID);
 Crash* fillCrashData(char* filename);
-long selectCrashID();
+long selectCrashID(Crash* root);
+int getMaxCollisionIDForYear(Crash* root, int year);
 void displayCrash(Crash* crash);
 void CRASHDATAmenu(Crash* root);
 void freeCrashAVL(Crash* root);

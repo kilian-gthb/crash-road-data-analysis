@@ -70,7 +70,7 @@ void AGEDATAmenu(AgeNode* head){
 
 void CRASHDATAmenu(Crash* root){
     while(1){
-        long crashID = selectCrashID();
+        long crashID = selectCrashID(root);
         if (crashID == 0) {
             printf(" Fin du programme.\n");
             break;
