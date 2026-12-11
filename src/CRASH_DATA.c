@@ -151,8 +151,8 @@ Crash* fillCrashData(char* filename){
         
         int age = -1;
         if(fields[COL_BIRTH_YEAR] > 0){
-            age = CalculateAge(fields[COL_YEAR], fields[COL_BIRTH_YEAR]);
-            if(age < 0 || age > 200) continue;
+            int calculatedAge = CalculateAge(fields[COL_YEAR], fields[COL_BIRTH_YEAR]);
+            if(calculatedAge >= 0 || calculatedAge <= 200) age = calculatedAge;
         }
 
         victim = CreateVictim(age, fields[COL_GENDER], fields[COL_SEVERITY], fields[COL_USER_TYPE]);
