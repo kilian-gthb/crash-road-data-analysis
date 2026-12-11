@@ -20,7 +20,6 @@ YearStats* FillYearStats(char* filename);
 
 void progressBar(float size, int total);
 void displayLine();
-void displayStat(YearStats* stats, int index);
-
+void displayStat(YearStats* tab, int index);
 
 #endif
