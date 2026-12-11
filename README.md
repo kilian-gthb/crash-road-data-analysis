@@ -49,6 +49,7 @@ crash-road-data-analysis/
 ├── main.c                  # Point d'entrée et routage des modes
 ├── Makefile                # Automatisation de la compilation
 ├── data.csv                # Fichier de donneés traité
+├── rapport.pdf             # Rapport du projet
 └── README.md
 ```
 
