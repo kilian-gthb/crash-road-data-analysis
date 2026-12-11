@@ -48,7 +48,7 @@ void displayCrash(Crash* crash){
         return;
     }
 
-    printf("\n                       💥💥💥 Accident n°%ld 💥💥💥\n \n\n", crash->id);
+    printf("\n%36s💥💥💥 Accident n°%ld 💥💥💥\n\n\n","", crash->id);
 
     Vehicle* currentVehicle = crash->head_vehicle;
     while (currentVehicle != NULL) {
