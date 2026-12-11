@@ -1,4 +1,3 @@
-#include <stdio.h>
 #include <stdlib.h>
 
 #include "CRASH_DATA.h"
@@ -68,7 +67,6 @@ Crash* balanceAVL(Crash* root){
         if(root->lc != NULL && root->lc->balance > 0) return DoubleRightRotation(root);
         return RightRotation(root);
     }
-
     return root;
 }
 
