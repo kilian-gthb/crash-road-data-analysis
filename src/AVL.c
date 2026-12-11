@@ -80,14 +80,14 @@ Crash* searchCrash(Crash* root, long crashID){
 }
 
 int getMaxCollisionIDForYear(Crash* root, int year){
-    long minID = concatenateID(year,1);
+    long minID = concatenateID(year,0);
     long maxLimit = concatenateID(year + 1, 0);
     int maxCollisionID = 0;
 
     Crash* cur = root;
     while(cur != NULL){
         if(cur->id < maxLimit){
-            if(cur->id >= minID){
+            if(cur->id > minID){
                 maxCollisionID = (int)(cur->id - minID);
             }
             cur = cur->rc;
