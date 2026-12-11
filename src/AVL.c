@@ -79,14 +79,22 @@ Crash* searchCrash(Crash* root, long crashID){
     return searchCrash(root->rc, crashID);
 }
 
-void searchCrashMaxID(Crash* root, int year, int* MaxCollisonIDPerYear){
-    if (root == NULL) return;
-    int rootYear = (int)(root->id / COLLISION_ID_FACTOR);
-    if (year == rootYear){
-        *MaxCollisonIDPerYear = max((int)(root->id - (long)(rootYear*COLLISION_ID_FACTOR)), *MaxCollisonIDPerYear);
-    } 
-    if (year < rootYear) searchCrashMaxID(root->lc, year, MaxCollisonIDPerYear);
-    searchCrashMaxID(root->rc, year, MaxCollisonIDPerYear);
+int getMaxCollisionIDForYear(Crash* root, int year){
+    long minID = concatenateID(year,1);
+    long maxLimit = concatenateID(year + 1, 0);
+    int maxCollisionID = 0;
+
+    Crash* cur = root;
+    while(cur != NULL){
+        if(cur->id < maxLimit){
+            if(cur->id >= minID){
+                maxCollisionID = (int)(cur->id - minID);
+            }
+            cur = cur->rc;
+        }
+        else cur = cur->lc;
+    }
+    return maxCollisionID;
 }
 
 void freeVictims(Victim* head){

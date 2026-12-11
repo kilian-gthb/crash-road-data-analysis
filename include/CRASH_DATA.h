@@ -37,10 +37,10 @@ typedef enum{
 Crash* balanceAVL(Crash* root);
 Crash* searchCrash(Crash* root, long crashID);
 Crash* fillCrashData(char* filename);
-long selectCrashID();
-void searchCrashMaxID(Crash* root, int year, int* MaxCollisonIDPerYear);
+long selectCrashID(Crash* root);
+int getMaxCollisionIDForYear(Crash* root, int year);
 void displayCrash(Crash* crash);
-void CRASHDATAmenu(Crash* root, int year);
+void CRASHDATAmenu(Crash* root);
 void freeCrashAVL(Crash* root);
 
 #endif

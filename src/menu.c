@@ -68,16 +68,15 @@ void AGEDATAmenu(AgeNode* head){
     }
 }
 
-void CRASHDATAmenu(Crash* root, int year){
+void CRASHDATAmenu(Crash* root){
     while(1){
-        int MaxCollisonIDPerYear = 0;
-        searchCrashMaxID(root, year, &MaxCollisonIDPerYear);
-        long crashID = selectCrashID(MaxCollisonIDPerYear, year);
+        long crashID = selectCrashID(root);
         if (crashID == 0) {
             printf(" Fin du programme.\n");
             break;
         }
         Crash* found = searchCrash(root, crashID);
+        displayHeader();
         displayCrash(found);
     }
 }

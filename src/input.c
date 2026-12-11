@@ -5,6 +5,7 @@
 #include "constant.h"
 #include "mode.h"
 #include "utils.h"
+#include "CRASH_DATA.h"
 
 Mode getMode(char* mode){
     if(mode == NULL) return INVALIDE_MODE;
@@ -130,10 +131,16 @@ int selectFilter(){
 
 /* --CRASH_DATA-- */
 
-long selectCrashID(int MaxCollisonIDPerYear, int year){
+long selectCrashID(Crash* root){
 
-    
+    int year = selectYear();
     if(year <= 0) return 0;
+
+    int maxCollisionID = getMaxCollisionIDForYear(root, year);
+    if(maxCollisionID <= 0){
+        printf(" Aucun accident recensé pour l'année %d.\n", year);
+        return 0;
+    }
 
     int collisionID = -1;
     int itemsRead;
@@ -147,12 +154,12 @@ long selectCrashID(int MaxCollisonIDPerYear, int year){
 
         error = 0;
 
-        printf("\n Choisissez un ID de collision (1-%d, 0 pour quitter) : ", MaxCollisonIDPerYear);
+        printf("\n Choisissez un ID de collision (1-%d, 0 pour quitter) : ", maxCollisionID);
         nextChar = '\0'; // To avoid infinity loop
         
         itemsRead = scanf("%d%c", &collisionID, &nextChar);
 
-        if(itemsRead == 2 && nextChar == '\n' && (collisionID >= 0 && collisionID <= MaxCollisonIDPerYear)){
+        if(itemsRead == 2 && nextChar == '\n' && (collisionID >= 0 && collisionID <= maxCollisionID)){
             break;
         }
 
