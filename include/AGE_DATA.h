@@ -25,8 +25,6 @@ typedef struct{
     int step; // 1 to 20
 } Filter;
 
-AgeNode* InitAgeNode(int age);
-void insertOrMergeAgeNode(AgeNode* head, AgeNode* newNode);
 AgeNode* fillAgeData(char* filename);
 int getGenderCount(Person p, Filter filter);
 int getFilteredCount(AgeNode* node, Filter filter);

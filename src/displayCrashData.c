@@ -1,7 +1,6 @@
 #include <stdio.h>
 
 #include "CRASH_DATA.h"
-#include "constant.h" 
 
 void displayGender(Gender gender) {
     switch (gender) {

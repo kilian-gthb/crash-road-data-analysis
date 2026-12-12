@@ -7,7 +7,6 @@
 #define BLUE "\033[34m"
 #define RESET "\033[0m"
 
-void CLEAR_SCREEN();
 void displayHeader();
 
 #endif
