@@ -63,7 +63,6 @@ int addVehicleOrVictim(Crash* crash, int vehicleID, Purpose purpose, Victim* vic
         free(victim);
         return 0;
     }
-
     newVehicle->next = crash->head_vehicle;
     crash->head_vehicle = newVehicle;
     return 1;

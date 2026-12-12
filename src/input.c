@@ -27,7 +27,7 @@ int selectYear(){
 
     do {
         if(error == 1){
-            printf(" Saisie invalide. Veuillez entrer une année valide (2005-2024) ou 0 pour quitter.\n");
+            printf(" Saisie invalide. Veuillez entrer une année valide (%d-%d) ou 0 pour quitter.\n", FIRST_YEAR, LAST_YEAR);
         }
 
         error = 0;
@@ -135,7 +135,7 @@ long selectCrashID(Crash* root){
     int year = selectYear();
     if(year <= 0) return 0;
 
-    int maxCollisionID = getMaxCollisionIDForYear(root, year);
+    int maxCollisionID = getMaxCollisionIDForAYear(root, year);
     if(maxCollisionID <= 0){
         printf(" Aucun accident recensé pour l'année %d.\n", year);
         return 0;

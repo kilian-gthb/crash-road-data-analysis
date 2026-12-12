@@ -20,9 +20,9 @@ AgeNode* InitAgeNode(int age){
 void mergeAgeStats(AgeNode* dest, AgeNode* src){
     if(dest == NULL || src == NULL) return;
 
-    dest->men.nbPedestrians += src->men.nbPedestrians;
-    dest->men.nbPassengers  += src->men.nbPassengers;
-    dest->men.nbDrivers     += src->men.nbDrivers;
+    dest->men.nbPedestrians   += src->men.nbPedestrians;
+    dest->men.nbPassengers    += src->men.nbPassengers;
+    dest->men.nbDrivers       += src->men.nbDrivers;
 
     dest->women.nbPedestrians += src->women.nbPedestrians;
     dest->women.nbPassengers  += src->women.nbPassengers;

@@ -26,19 +26,11 @@ typedef struct Crash{
     int balance; 
 }Crash;
 
-typedef enum{
-    HOMETOWORK = 1,
-    HOMETOSCHOOL = 2,
-    SHOPPING = 3,
-    BUISNESSTRAVEL = 4,
-    LEISURE = 5
-} Purpose;
-
 Crash* balanceAVL(Crash* root);
 Crash* searchCrash(Crash* root, long crashID);
 Crash* fillCrashData(char* filename);
 long selectCrashID(Crash* root);
-int getMaxCollisionIDForYear(Crash* root, int year);
+int getMaxCollisionIDForAYear(Crash* root, int year);
 void displayCrash(Crash* crash);
 void CRASHDATAmenu(Crash* root);
 void freeCrashAVL(Crash* root);

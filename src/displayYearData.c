@@ -2,7 +2,7 @@
 
 #include "YEAR_DATA.h"
 
-void progressBar(float size, int total){
+void percentageBar(float size, int total){
     float ratio = size / total;
     int filled = (int)(ratio * BAR_LENGTH);
     if(size > 0 && filled == 0) filled = 1;
@@ -36,16 +36,16 @@ void displayStat(YearStats* tab, int index){
     displayLine();
     
     printf("  🕊  %-20s   %7d    ", "Mort(s)", tab[index].killed);
-    progressBar((float)tab[index].killed, total);
+    percentageBar((float)tab[index].killed, total);
     
     printf("\n  🤕 %-20s    %7d    ", "Blessé(s) grave(s)", tab[index].seriouslyInjured);
-    progressBar((float)tab[index].seriouslyInjured, total);
+    percentageBar((float)tab[index].seriouslyInjured, total);
     
     printf("\n  🩹 %-20s     %7d    ", "Blessé(s) léger(s)", tab[index].slightlyInjured);
-    progressBar((float)tab[index].slightlyInjured, total);
+    percentageBar((float)tab[index].slightlyInjured, total);
     
     printf("\n  😇 %-20s   %7d    ", "Indemne(s)", tab[index].uninjured);
-    progressBar((float)tab[index].uninjured, total);
+    percentageBar((float)tab[index].uninjured, total);
 
     printf("\n");
     displayLine();

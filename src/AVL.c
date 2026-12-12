@@ -77,7 +77,7 @@ Crash* searchCrash(Crash* root, long crashID){
     return searchCrash(root->rc, crashID);
 }
 
-int getMaxCollisionIDForYear(Crash* root, int year){
+int getMaxCollisionIDForAYear(Crash* root, int year){
     long minID = concatenateID(year,0);
     long maxLimit = concatenateID(year + 1, 0);
     int maxCollisionID = 0;

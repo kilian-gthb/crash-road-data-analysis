@@ -34,7 +34,6 @@ void freeAgeList(AgeNode* head);
 void AGEDATAmenu(AgeNode* head);
 int selectStep();
 int selectFilter();
-
 void displayAgePyramid(AgeNode* head, Filter filter);
 void displayFilterChoice(Filter filter);
 

@@ -22,6 +22,12 @@ typedef enum {
     NB_COLS
 } CsvColumn;
 
+typedef enum{
+    DRIVER = 1,
+    PASSENGER = 2,
+    PEDESTRIAN = 3
+}User_type;
+
 typedef enum{ 
     UNINJURED = 1, 
     KILLED = 2, 
@@ -35,9 +41,11 @@ typedef enum{
 } Gender;
 
 typedef enum{
-    DRIVER = 1,
-    PASSENGER = 2,
-    PEDESTRIAN = 3
-}User_type;
+    HOMETOWORK = 1,
+    HOMETOSCHOOL = 2,
+    SHOPPING = 3,
+    BUISNESSTRAVEL = 4,
+    LEISURE = 5
+} Purpose;
 
 #endif
